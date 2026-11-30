@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sala Carte Solitaria — Menu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="menu-container">
+    <header class="menu-header">
+      <span class="badge">Deck of Cards API</span>
+      <h1>Sala Carte Solitaria</h1>
+      <p>Scegli con quale gioco partire: ritmo rapido o previsioni sul valore.</p>
+    </header>
+
+    <section class="games-grid" aria-label="Giochi disponibili">
+      <a class="game-card" href="red-or-black.html">
+        <div class="card-top">
+          <span class="suit-tag red">♥ ♦</span>
+          <span class="difficulty">Facile · Rapido</span>
+        </div>
+        <h2>Red or Black</h2>
+        <p>Indovina il colore della prossima carta, fai crescere il bottino del turno e incassa prima di rischiare troppo.</p>
+        <div class="card-footer">
+          <span>Record: <strong id="best-red-black">0</strong></span>
+          <span class="cta">Gioca →</span>
+        </div>
+      </a>
+
+      <a class="game-card" href="high-low.html">
+        <div class="card-top">
+          <span class="suit-tag">▲ ▼</span>
+          <span class="difficulty">Bilanciato · Tattico</span>
+        </div>
+        <h2>High-Low</h2>
+        <p>Valuta la carta scoperta e indovina se la successiva sarà più alta o più bassa per allungare la serie.</p>
+        <div class="card-footer">
+          <span>Record: <strong id="best-high-low">0</strong></span>
+          <span class="cta">Gioca →</span>
+        </div>
+      </a>
+    </section>
+
+    <footer class="menu-footer">
+      <button type="button" id="reset-records" class="secondary-btn">Azzera record locali</button>
+    </footer>
+  </main>
+
+  <script>
+    const bestRedBlackEl = document.getElementById("best-red-black");
+    const bestHighLowEl = document.getElementById("best-high-low");
+    const resetBtn = document.getElementById("reset-records");
+
+    function loadRecords() {
+      bestRedBlackEl.textContent = localStorage.getItem("red_or_black_best") || "0";
+      bestHighLowEl.textContent = localStorage.getItem("high_low_best") || "0";
+    }
+
+    resetBtn.addEventListener("click", () => {
+      localStorage.removeItem("red_or_black_best");
+      localStorage.removeItem("high_low_best");
+      loadRecords();
+    });
+
+    loadRecords();
+  </script>
+</body>
+</html>
