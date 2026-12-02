@@ -9,13 +9,12 @@
 <body>
   <main class="menu-container">
     <header class="menu-header">
-      <span class="badge">Deck of Cards API</span>
-      <h1>Sala Carte Solitaria</h1>
-      <p>Scegli con quale gioco partire: ritmo rapido o previsioni sul valore.</p>
+      <h1>DeckOfSolitaire</h1>
+      <p>Accetta la sfida e scegli da dove partire</p>
     </header>
 
     <section class="games-grid" aria-label="Giochi disponibili">
-      <a class="game-card" href="red-or-black.html">
+      <a class="game-card" href="redBlack.html">
         <div class="card-top">
           <span class="suit-tag red">♥ ♦</span>
           <span class="difficulty">Facile · Rapido</span>
@@ -24,11 +23,11 @@
         <p>Indovina il colore della prossima carta, fai crescere il bottino del turno e incassa prima di rischiare troppo.</p>
         <div class="card-footer">
           <span>Record: <strong id="best-red-black">0</strong></span>
-          <span class="cta">Gioca →</span>
+          <span class="cta" >Gioca →</span>
         </div>
       </a>
 
-      <a class="game-card" href="high-low.html">
+      <a class="game-card" href="highLow.html">
         <div class="card-top">
           <span class="suit-tag">▲ ▼</span>
           <span class="difficulty">Bilanciato · Tattico</span>
@@ -37,33 +36,46 @@
         <p>Valuta la carta scoperta e indovina se la successiva sarà più alta o più bassa per allungare la serie.</p>
         <div class="card-footer">
           <span>Record: <strong id="best-high-low">0</strong></span>
-          <span class="cta">Gioca →</span>
+          <span class="cta" >Gioca →</span>
+        </div>
+      </a>
+
+      <a class="game-card" href="blackJack.html">
+        <div class="card-top">
+          <span class="suit-tag">▲ ▼</span>
+          <span class="difficulty">Bilanciato · Tattico</span>
+        </div>
+        <h2>Black Jack</h2>
+        <p>Valuta la carta scoperta e indovina se la successiva sarà più alta o più bassa per allungare la serie.</p>
+        <div class="card-footer">
+          <span>Record: <strong id="best-high-low">0</strong></span>
+          <span class="cta" >Gioca →</span>
+        </div>
+      </a>
+
+    <a class="game-card" href="klondike.html">
+        <div class="card-top">
+          <span class="suit-tag">▲ ▼</span>
+          <span class="difficulty">Bilanciato · Tattico</span>
+        </div>
+        <h2>Klondike</h2>
+        <p>Valuta la carta scoperta e indovina se la successiva sarà più alta o più bassa per allungare la serie.</p>
+        <div class="card-footer">
+          <span>Record: <strong id="best-high-low">0</strong></span>
+          <span class="cta" >Gioca →</span>
         </div>
       </a>
     </section>
 
-    <footer class="menu-footer">
+    <br>
+
+    
+
+    <div class="menu-footer">
       <button type="button" id="reset-records" class="secondary-btn">Azzera record locali</button>
-    </footer>
+    </div>
   </main>
 
-  <script>
-    const bestRedBlackEl = document.getElementById("best-red-black");
-    const bestHighLowEl = document.getElementById("best-high-low");
-    const resetBtn = document.getElementById("reset-records");
-
-    function loadRecords() {
-      bestRedBlackEl.textContent = localStorage.getItem("red_or_black_best") || "0";
-      bestHighLowEl.textContent = localStorage.getItem("high_low_best") || "0";
-    }
-
-    resetBtn.addEventListener("click", () => {
-      localStorage.removeItem("red_or_black_best");
-      localStorage.removeItem("high_low_best");
-      loadRecords();
-    });
-
-    loadRecords();
-  </script>
+<script src="home_page.js"></script>
 </body>
 </html>
