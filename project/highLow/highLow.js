@@ -6,6 +6,7 @@ const CARD_VALUES = {
 let deckId = null;
 let currentCard = null;
 let streak = 0;
+let game_best_streak = 0;
 let score = 0;
 let bestStreak = parseInt(localStorage.getItem("high_low_best_streak"), 10) || 0;
 let bestScore = parseInt(localStorage.getItem("high_low_best_score"), 10) || 0;
@@ -42,6 +43,10 @@ function updateBestRecords() {
     bestStreak = streak;
     localStorage.setItem("high_low_best_streak", bestStreak);
     bestStreakEl.textContent = bestStreak;
+  }
+
+  if (streak > game_best_streak) {
+    game_best_streak = streak;
   }
 
   if (score > bestScore) {
@@ -91,8 +96,8 @@ async function makeGuess(guess) {
     if (!response.ok) throw new Error("Errore di rete");
     const data = await response.json();
 
-    if (data.cards.length === 0) {
-      statusMsgEl.textContent = `Mazzo completato! Punteggio finale: ${score} | Serie: ${streak}`;
+    if (data.cards.length === 0 ) {
+      statusMsgEl.textContent = `Mazzo completato! Punteggio finale: ${score} | Miglior serie: ${game_best_streak}`;
       btnRestart.style.display = "inline-block";
       return;
     }
