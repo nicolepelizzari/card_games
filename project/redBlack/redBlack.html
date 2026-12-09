@@ -12,7 +12,10 @@
 
     <div class="top-bar">
       <a href="../index.html" class="back-link">← Torna al Menu</a>
-      <span id="deck-remaining" class="difficulty">Carte nel mazzo: --</span>
+      <div class="top-right">
+        <button id="btn-info" class="info-btn" aria-label="Come si gioca" title="Come si gioca">i</button>
+        <span id="deck-remaining" class="difficulty">Carte nel mazzo: --</span>
+      </div>
     </div>
 
     <p class="rule-hint">
@@ -20,7 +23,12 @@
       Ogni successo moltiplica la vincita: incassa prima di sbagliare!
     </p>
 
-    <section class="board">
+    <section id="board" class="board">
+      <div id="practice-banner" class="practice-banner" hidden>
+        <span>🧪 <strong>Modalità prova</strong> · i crediti non sono veri</span>
+        <button id="btn-exit-practice" class="secondary-btn">Esci dalla prova</button>
+      </div>
+
       <h2>Rosso o Nero</h2>
 
       <div class="stats-panel">
@@ -59,7 +67,7 @@
         </div>
       </div>
 
-      <div class="choice-group">
+      <div id="color-group" class="choice-group">
         <span class="choice-title">Colore · x1,95</span>
         <div class="action-btns">
           <button class="btn btn-red" data-type="color" data-value="RED" disabled>Rosso</button>
@@ -87,8 +95,128 @@
       </div>
 
       <button id="btn-restart" class="secondary-btn btn-reset" style="display: none;">Ricomincia</button>
+
+      <div id="caption" class="caption" role="status" aria-live="polite" hidden></div>
     </section>
   </main>
+
+  <dialog id="tutorial" class="tutorial" aria-label="Come si gioca">
+    <div class="tut-head">
+      <span id="tut-progress">Passo 1 di 7</span>
+      <button id="tut-close" class="tut-close" aria-label="Chiudi">✕</button>
+    </div>
+
+    <div class="tut-body">
+
+      <section class="tut-step">
+        <div class="tut-visual">
+          <div class="demo-flip">
+            <div class="demo-inner">
+              <div class="demo-face"><img src="https://deckofcardsapi.com/static/img/back.png" alt="Carta coperta" /></div>
+              <div class="demo-face demo-face-front"><img src="https://deckofcardsapi.com/static/img/7H.png" alt="7 di cuori" /></div>
+            </div>
+          </div>
+        </div>
+        <h3>Indovina la carta</h3>
+        <p>Una carta è <mark class="hl">coperta</mark>. Prima che si giri, scegli cosa pensi che sia.</p>
+        <p>Parti con <mark class="hl">100 crediti</mark> e scegli una puntata da 5, 10, 25 o 50.</p>
+      </section>
+
+      <section class="tut-step" hidden>
+        <div class="tut-visual">
+          <div class="demo-option">
+            <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/7H.png" alt="7 di cuori" /></div>
+            <span class="demo-btn red">Rosso</span>
+            <span class="demo-tag">cuori · quadri</span>
+          </div>
+          <div class="demo-option">
+            <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/KS.png" alt="Re di picche" /></div>
+            <span class="demo-btn black">Nero</span>
+            <span class="demo-tag">fiori · picche</span>
+          </div>
+        </div>
+        <h3>Scegli il colore</h3>
+        <p>Hai il <mark class="hl">50%</mark> di probabilità. Se indovini, la vincita viene moltiplicata per <mark class="hl hl-green">x1,95</mark>.</p>
+      </section>
+
+      <section class="tut-step" hidden>
+        <div class="tut-visual">
+          <div class="demo-suits">
+            <span class="demo-suit suit-red" style="animation-delay:0s">♥</span>
+            <span class="demo-suit suit-red" style="animation-delay:1s">♦</span>
+            <span class="demo-suit" style="animation-delay:2s">♣</span>
+            <span class="demo-suit" style="animation-delay:3s">♠</span>
+          </div>
+        </div>
+        <h3>Oppure il seme</h3>
+        <p>Rischi di più: solo il <mark class="hl hl-red">25%</mark> di probabilità. Ma se indovini il moltiplicatore è <mark class="hl hl-green">x3,9</mark>.</p>
+      </section>
+
+      <section class="tut-step" hidden>
+        <div class="tut-visual">
+          <div class="ladder">
+            <div class="ladder-row row-a"><span>Puntata pagata</span><strong>10 · 1,00x</strong></div>
+            <div class="ladder-row row-b"><img src="https://deckofcardsapi.com/static/img/7H.png" alt="7 di cuori" /><span>Rosso ✓</span><strong>1,95x → 19</strong></div>
+            <div class="ladder-row row-c"><img src="https://deckofcardsapi.com/static/img/QD.png" alt="Regina di quadri" /><span>Rosso ✓</span><strong>3,80x → 38</strong></div>
+          </div>
+        </div>
+        <h3>Il moltiplicatore cresce</h3>
+        <p>Ogni previsione giusta <mark class="hl">moltiplica</mark> il valore precedente. Più indovini di fila, più sale la <mark class="hl hl-green">vincita potenziale</mark>.</p>
+      </section>
+
+      <section class="tut-step" hidden>
+        <div class="tut-visual">
+          <div class="demo-option">
+            <span class="demo-btn green">Incassa 38</span>
+            <span class="demo-tag">prendi i crediti e chiudi la serie</span>
+          </div>
+          <div class="demo-option">
+            <span class="demo-btn ghost">Continua</span>
+            <span class="demo-tag">scegli ancora per far crescere la vincita</span>
+          </div>
+        </div>
+        <h3>Incassa o continua</h3>
+        <p>Dopo ogni successo decidi tu: <mark class="hl hl-green">incassa</mark> la vincita oppure <mark class="hl">rischia</mark> un'altra previsione.</p>
+      </section>
+
+      <section class="tut-step" hidden>
+        <div class="tut-visual">
+          <div class="demo-lost">
+            <div class="demo-option">
+              <span class="demo-tag">Hai scelto Rosso</span>
+              <div class="demo-card shake"><img src="https://deckofcardsapi.com/static/img/KS.png" alt="Re di picche" /></div>
+            </div>
+            <div class="lost-values">
+              <span class="lost-amount">38</span>
+              <span class="lost-zero">→ 0</span>
+            </div>
+          </div>
+        </div>
+        <h3>Se sbagli</h3>
+        <p>Perdi <mark class="hl hl-red">tutta la vincita</mark> della serie e il moltiplicatore torna a 1,00x. Se i crediti scendono sotto 5, puoi ricominciare.</p>
+      </section>
+
+      <section class="tut-step" hidden>
+        <div class="tut-visual">
+          <div class="caption static">
+            <b>Hai scelto Rosso.</b> Puntata di 10 pagata: crediti 100 → 90. Se indovini, x1,95.
+          </div>
+        </div>
+        <h3>Ora provi tu</h3>
+        <p>Si apre la <mark class="hl">modalità prova</mark>: crediti finti, nessun record toccato.</p>
+        <p>A ogni clic compare una <mark class="hl">didascalia</mark> accanto a ciò che hai premuto, per spiegarti cosa è successo.</p>
+      </section>
+
+    </div>
+
+    <div id="tut-dots" class="tut-dots"></div>
+
+    <div class="tut-nav">
+      <button id="tut-prev" class="secondary-btn">Indietro</button>
+      <button id="tut-next" class="btn btn-next">Avanti</button>
+      <button id="tut-try" class="btn btn-cashout" hidden>Prova il gioco</button>
+    </div>
+  </dialog>
 
   <script src="redBlack.js"></script>
 </body>
