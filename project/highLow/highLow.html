@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>High-Low — Sala Carte Solitaria</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="highLow.css" />
+</head>
+<body>
+  <main class="game-container">
+    <div class="top-bar">
+      <a href="../index.html" class="back-link">← Torna al Menu</a>
+      <span id="deck-remaining" class="difficulty">Carte nel mazzo: --</span>
+    </div>
+
+    <p>Ricorda: l'asse è il valore più alto!</p>
+    <br>
+    <br>
+
+    <section class="board">
+        <div class="stats-panel">
+        <div>Serie record: <strong id="best-streak">0</strong></div>
+        <div>Punteggio record: <strong id="best-score">0</strong></div>
+      </div>
+      <h2>High-Low</h2>
+
+      <div class="card-slot" id="card-slot">
+        <span style="color: var(--text-muted)">Caricamento...</span>
+      </div>
+
+      <div id="status-msg">Inizializzazione del mazzo in corso...</div>
+
+      <div class="action-btns">
+        <button id="btn-low" class="btn btn-low" disabled>▼ Più Bassa</button>
+        <button id="btn-high" class="btn btn-high" disabled>▲ Più Alta</button>
+      </div>
+
+      <div class="stats-panel">
+        <div>Serie attuale: <strong id="current-streak">0</strong></div>
+        <div>Punteggio: <strong id="current-score">0</strong></div>
+        <span id="increment-score"></span>
+      </div>
+     
+
+      <button id="btn-restart" class="secondary-btn btn-reset" style="display: none;">Gioca di nuovo</button>
+    </section>
+  </main>
+
+  <script src="highLow.js">
+   
+  </script>
+</body>
+</html>
