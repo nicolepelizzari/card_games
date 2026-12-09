@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rosso o Nero — Sala Carte Solitaria</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="redBlack.css" />
+</head>
+<body>
+  <main class="game-container">
+
+    <div class="top-bar">
+      <a href="../index.html" class="back-link">← Torna al Menu</a>
+      <span id="deck-remaining" class="difficulty">Carte nel mazzo: --</span>
+    </div>
+
+    <p class="rule-hint">
+      Indovina il colore (x1,95) o il seme (x3,9) della prossima carta.
+      Ogni successo moltiplica la vincita: incassa prima di sbagliare!
+    </p>
+
+    <section class="board">
+      <h2>Rosso o Nero</h2>
+
+      <div class="stats-panel">
+        <div>Crediti record: <strong id="best-credits">100</strong></div>
+        <div>Moltiplicatore record: <strong id="best-multiplier">1,00x</strong></div>
+      </div>
+
+      <div class="history-wrap">
+        <span class="history-label">Ultime carte</span>
+        <div id="history" class="history" aria-label="Ultime carte uscite">
+          <span class="history-empty">Nessuna carta ancora</span>
+        </div>
+      </div>
+
+      <div class="card-scene">
+        <div id="flipper" class="flipper">
+          <div class="face face-cover">
+            <img id="cover-img" src="https://deckofcardsapi.com/static/img/back.png" alt="Carta coperta"
+                 onerror="this.style.display='none'" />
+          </div>
+          <div class="face face-card">
+            <img id="card-img" src="" alt="" />
+          </div>
+        </div>
+      </div>
+
+      <div id="status-msg" role="status" aria-live="polite">Preparazione del mazzo...</div>
+
+      <div class="bet-row">
+        <span class="bet-label">Puntata</span>
+        <div id="bet-options" class="bet-options">
+          <button class="chip" data-bet="5">5</button>
+          <button class="chip" data-bet="10">10</button>
+          <button class="chip" data-bet="25">25</button>
+          <button class="chip" data-bet="50">50</button>
+        </div>
+      </div>
+
+      <div class="choice-group">
+        <span class="choice-title">Colore · x1,95</span>
+        <div class="action-btns">
+          <button class="btn btn-red" data-type="color" data-value="RED" disabled>Rosso</button>
+          <button class="btn btn-black" data-type="color" data-value="BLACK" disabled>Nero</button>
+        </div>
+      </div>
+
+      <div class="choice-group">
+        <span class="choice-title">Seme · x3,9</span>
+        <div class="suit-btns">
+          <button class="btn btn-suit suit-red"   data-type="suit" data-value="HEARTS"   disabled aria-label="Cuori">♥</button>
+          <button class="btn btn-suit suit-red"   data-type="suit" data-value="DIAMONDS" disabled aria-label="Quadri">♦</button>
+          <button class="btn btn-suit suit-black" data-type="suit" data-value="CLUBS"    disabled aria-label="Fiori">♣</button>
+          <button class="btn btn-suit suit-black" data-type="suit" data-value="SPADES"   disabled aria-label="Picche">♠</button>
+        </div>
+      </div>
+
+      <button id="btn-cashout" class="btn btn-cashout" disabled>Incassa</button>
+
+      <div class="stats-panel stats-grid">
+        <div>Crediti: <strong id="credits">100</strong></div>
+        <div>Puntata: <strong id="bet-display">10</strong></div>
+        <div>Moltiplicatore: <strong id="multiplier">1,00x</strong></div>
+        <div>Vincita potenziale: <strong id="potential">0</strong></div>
+      </div>
+
+      <button id="btn-restart" class="secondary-btn btn-reset" style="display: none;">Ricomincia</button>
+    </section>
+  </main>
+
+  <script src="redBlack.js"></script>
+</body>
+</html>
