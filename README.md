@@ -1,329 +1,150 @@
 # DeckOfSolitaire
 
-Raccolta di giochi di carte single-player eseguiti interamente lato client (HTML5 + CSS3 + JavaScript vanilla, nessun framework e nessun build step). Le carte e il mazzo sono gestiti tramite la [Deck of Cards API](https://deckofcardsapi.com/); i record e lo stato di gioco sono persistiti nel browser tramite `localStorage`.
+Una piccola raccolta di giochi di carte da giocare da soli, direttamente nel browser. È fatta solo con HTML, CSS e JavaScript "puro": niente framework, niente installazioni, niente build. Le carte arrivano dalla [Deck of Cards API](https://deckofcardsapi.com/), mentre record e crediti restano salvati nel tuo browser (`localStorage`), quindi non serve nessun account.
 
-Interfaccia in lingua italiana (`<html lang="it">`).
+L'interfaccia è tutta in italiano.
 
----
+## I giochi
 
-## Indice
+| Gioco        | Stato            | In breve                                                       |
+|--------------|------------------|----------------------------------------------------------------|
+| Red or Black | Pronto           | Indovina colore o seme della prossima carta. C'è un tutorial.  |
+| High-Low     | Pronto           | Indovina se la carta successiva sarà più alta o più bassa.     |
+| Black Jack   | Pronto           | Avvicinati a 21 e batti il banco, con raddoppio e serie vincente. |
+| Klondike     | Da fare          | La card è nel menu, ma la pagina è ancora vuota.               |
 
-1. [Stato del progetto](#stato-del-progetto)
-2. [Stack tecnologico](#stack-tecnologico)
-3. [Struttura del repository](#struttura-del-repository)
-4. [Avvio in locale](#avvio-in-locale)
-5. [Architettura generale](#architettura-generale)
-6. [Home page (menu)](#home-page-menu)
-7. [Gioco: Red or Black](#gioco-red-or-black)
-8. [Gioco: High-Low](#gioco-high-low)
-9. [Giochi non ancora implementati](#giochi-non-ancora-implementati)
-10. [Persistenza: chiavi `localStorage`](#persistenza-chiavi-localstorage)
-11. [Integrazione con Deck of Cards API](#integrazione-con-deck-of-cards-api)
-12. [Design system e CSS](#design-system-e-css)
-13. [Accessibilità](#accessibilità)
-14. [Problemi noti e miglioramenti proposti](#problemi-noti-e-miglioramenti-proposti)
+## Come si avvia
 
----
-
-## Stato del progetto
-
-| Modulo      | Stato              | Note                                                      |
-|-------------|--------------------|-----------------------------------------------------------|
-| Menu        | Implementato       | `index.html`, `style.css`, `home_page.js`                 |
-| Red or Black| Implementato       | Include tutorial interattivo e modalità prova             |
-| High-Low    | Implementato       | Punteggio basato sulla serie                              |
-| Black Jack  | **Placeholder**    | `blackJack.html` e `blackJack.js` sono file vuoti         |
-| Klondike    | **Placeholder**    | `klondike.html` e `klondike.js` sono file vuoti           |
-
-Le card di Black Jack e Klondike sono già presenti nel menu e puntano alle rispettive pagine, che al momento non hanno contenuto.
-
----
-
-## Stack tecnologico
-
-- **HTML5**: markup semantico, elemento `<dialog>` per il tutorial, attributi ARIA (`aria-live`, `aria-label`, `role="status"`).
-- **CSS3**: custom properties, CSS Grid/Flexbox, transform 3D (`preserve-3d`, `backface-visibility`) per il flip delle carte, `@keyframes`, media query `max-width` e `prefers-reduced-motion`.
-- **JavaScript (ES2017+)**: `async/await`, `fetch`, template literal, destructuring, spread; nessuna dipendenza esterna.
-- **Web Storage API**: `localStorage` per record, crediti e flag del tutorial.
-- **API esterna**: Deck of Cards API (`https://deckofcardsapi.com`), sia per i dati JSON sia per le immagini delle carte.
-
----
-
-## Struttura del repository
-
-La struttura è dedotta dai percorsi relativi usati nei file (`./redBlack/redBlack.html`, `../style.css`, `../index.html`, ecc.).
-
-```
-/
-├── index.html            # Menu principale
-├── style.css             # Stili globali e design token (condivisi da tutte le pagine)
-├── home_page.js          # Logica del menu (record + reset)
-│
-├── redBlack/
-│   ├── redBlack.html
-│   ├── redBlack.css
-│   └── redBlack.js
-│
-├── highLow/
-│   ├── highLow.html
-│   ├── highLow.css
-│   └── highLow.js
-│
-├── blackJack/            # Placeholder (file vuoti)
-│   ├── blackJack.html
-│   └── blackJack.js
-│
-└── klondike/             # Placeholder (file vuoti)
-    ├── klondike.html
-    └── klondike.js
-```
-
-> Le pagine dei singoli giochi caricano `../style.css` e poi il proprio CSS. I link di ritorno al menu usano `../index.html`. Rispettare questa struttura di cartelle è necessario per il corretto funzionamento dei percorsi relativi.
-
----
-
-## Avvio in locale
-
-Non sono richiesti installazione né build. È sufficiente servire la cartella radice con un qualsiasi server statico:
+Non c'è niente da installare. Basta servire la cartella `project` con un server statico qualsiasi:
 
 ```bash
-# Python 3
+cd project
+
+# con Python 3
 python -m http.server 8000
 
-# oppure Node.js
+# oppure con Node.js
 npx serve .
 ```
 
-Poi aprire `http://localhost:8000/`.
+Poi apri `http://localhost:8000/`.
 
-È necessaria una **connessione internet attiva**: mazzo, estrazioni e immagini delle carte sono ottenute dalla Deck of Cards API. Aprire i file direttamente via `file://` funziona in genere, ma l'uso di un server locale è raccomandato per coerenza di comportamento di `localStorage` e dei percorsi.
+Serve una connessione a internet, perché mazzo, estrazioni e immagini delle carte vengono dalla Deck of Cards API. Aprire i file con un doppio clic (`file://`) di solito funziona, ma con un server locale i percorsi e il `localStorage` si comportano in modo più affidabile.
 
----
-
-## Architettura generale
-
-- **Multi-page application (MPA)**: ogni gioco è una pagina HTML indipendente con il proprio CSS e JS. Non esiste router né stato condiviso in memoria.
-- **Condivisione dati tramite `localStorage`**: il menu legge i record scritti dalle singole pagine di gioco usando le stesse chiavi.
-- **Script a livello globale**: i file JS sono caricati con `<script src>` in fondo al `<body>` (nessun modulo ES); lo stato di gioco è mantenuto in variabili `let` a livello di script.
-- **Pattern di rendering**: aggiornamento diretto del DOM (`textContent`, `innerHTML`, `classList`). Il rendering dell'interfaccia di Red or Black è centralizzato nella funzione `updateUI()`.
-
----
-
-## Home page (menu)
-
-**File:** `index.html`, `style.css`, `home_page.js`
-
-Il menu mostra una griglia responsive (`grid-template-columns: repeat(auto-fit, minmax(290px, 1fr))`) di card-link verso i quattro giochi. Ogni card contiene: tag dei semi, difficoltà, titolo, descrizione e riga con il record e la call to action.
-
-`home_page.js`:
-
-- `loadRecords()` legge da `localStorage` i record e li scrive negli elementi `#best-red-black` e `#high_low_best_score` (fallback `"0"`).
-- Il pulsante `#reset-records` rimuove le chiavi dei record e ricarica i valori mostrati.
-
-> Vedere [Problemi noti](#problemi-noti-e-miglioramenti-proposti): le chiavi usate dal menu non coincidono con quelle effettivamente scritte dai giochi.
-
----
-
-## Gioco: Red or Black
-
-**File:** `redBlack/redBlack.html`, `redBlack.css`, `redBlack.js`
-
-### Regole
-
-1. Il giocatore parte con **100 crediti** (`START_CREDITS`).
-2. Sceglie una puntata tra **5, 10, 25, 50** (chip `.chip[data-bet]`).
-3. Prima che la carta venga girata, prevede il **colore** (Rosso/Nero) oppure il **seme** (♥ ♦ ♣ ♠).
-4. Se indovina, il moltiplicatore della serie viene moltiplicato per il fattore della puntata scelta:
-
-| Tipo di previsione | Probabilità teorica | Fattore (`MULTIPLIERS`) |
-|--------------------|---------------------|--------------------------|
-| Colore             | ~50%                | `x1,95`                  |
-| Seme               | ~25%                | `x3,9`                   |
-
-5. Dopo ogni successo il giocatore può **incassare** (`potential = floor(bet × multiplier)`) o **continuare** a rischiare.
-6. Se sbaglia, perde l'intera vincita potenziale della serie e il moltiplicatore torna a `1,00x`.
-7. Se i crediti scendono sotto `MIN_BET` (5) e non c'è una serie attiva, il gioco è terminato e compare il pulsante *Ricomincia*.
-
-> Il pagamento della puntata avviene **alla prima previsione della serie**, non all'incasso. Durante una serie i chip di puntata sono disabilitati.
-
-### Costanti di configurazione
-
-| Costante          | Valore | Significato                                          |
-|-------------------|--------|------------------------------------------------------|
-| `START_CREDITS`   | `100`  | Crediti iniziali / dopo reset                        |
-| `MIN_BET`         | `5`    | Puntata minima (soglia di game over)                 |
-| `HISTORY_SIZE`    | `8`    | Numero massimo di carte nello storico                |
-| `FLIP_MS`         | `700`  | Durata dell'animazione di flip (allineata al CSS)    |
-| `PRACTICE_PAUSE_MS` | `1500` | Pausa in modalità prova per leggere la didascalia |
-
-### Stato applicativo
-
-| Variabile        | Tipo      | Descrizione                                                          |
-|------------------|-----------|----------------------------------------------------------------------|
-| `deckId`         | string    | ID del mazzo remoto (`"practice"` in modalità prova)                 |
-| `remaining`      | number    | Carte rimanenti nel mazzo                                            |
-| `credits`        | number    | Crediti correnti (persistiti)                                        |
-| `bestCredits`    | number    | Record di crediti                                                    |
-| `bestMultiplier` | number    | Record di moltiplicatore                                             |
-| `bet`            | number    | Puntata selezionata                                                  |
-| `multiplier`     | number    | Moltiplicatore della serie corrente (arrotondato a 2 decimali)       |
-| `inSeries`       | boolean   | `true` se la puntata è stata pagata e la serie è in corso            |
-| `busy`           | boolean   | Lock che blocca l'input durante animazioni e richieste di rete       |
-| `history`        | Card[]    | Ultime carte uscite                                                  |
-| `isFlipped`      | boolean   | Indica se la carta è scoperta                                        |
-| `practice`       | boolean   | Modalità prova attiva                                                |
-| `practiceDeck`   | Card[]    | Mazzo locale usato in modalità prova                                 |
-| `snapshot`       | object    | Copia dello stato reale salvata all'ingresso in modalità prova       |
-
-### Flusso di una partita (`makeGuess`)
+## Come è organizzato il progetto
 
 ```
-click su colore/seme
-   │
-   ├─ se busy → return
-   ├─ busy = true
-   ├─ se nuova serie: credits -= bet; inSeries = true; multiplier = 1; saveCredits()
-   ├─ (practice) didascalia + pausa
-   ├─ coverCard()          → rigira la carta coperta (attende FLIP_MS)
-   ├─ drawCard()           → fetch /draw (o pop dal mazzo locale)
-   │     └─ se remaining === 0 → reshuffle() prima di pescare
-   ├─ revealCard(card)     → preload immagine, flip, attende FLIP_MS
-   ├─ valutazione:
-   │     color → SUIT_COLOR[card.suit] === value
-   │     suit  → card.suit === value
-   │
-   ├─ vittoria: multiplier = round(multiplier × fattore, 2); aggiorna record
-   └─ sconfitta: inSeries = false; multiplier = 1; saveCredits(); controllo game over
-   │
-   ├─ catch: se la serie era appena iniziata → rimborso della puntata
-   └─ busy = false; updateUI()
+/
+├── README.md
+└── project/
+    ├── index.html          # il menu
+    ├── style.css           # stili e colori condivisi da tutte le pagine
+    ├── home_page.js        # record nel menu e pulsante di reset
+    │
+    ├── redBlack/           # redBlack.html, redBlack.css, redBlack.js
+    ├── highLow/            # highLow.html, highLow.css, highLow.js
+    ├── blackJack/          # blackJack.html, blackJack.css, blackJack.js
+    └── klondike/           # klondike.html, klondike.js (ancora vuoti)
 ```
 
-La funzione `cashOut()` aggiunge `potential()` ai crediti, salva, azzera serie e moltiplicatore.
+Ogni gioco è una pagina a sé, con il suo CSS e il suo JS. Le pagine caricano prima `../style.css` e poi il proprio foglio di stile, e il link "Torna al menu" punta a `../index.html`: se sposti le cartelle, ricordati di aggiornare questi percorsi.
 
-### Gestione della concorrenza e degli errori
+Le pagine non condividono nulla in memoria. L'unico ponte è il `localStorage`: i giochi scrivono i record, il menu li legge e li mostra.
 
-- Il flag `busy` impedisce click multipli durante flip e chiamate di rete.
-- In caso di errore di rete durante la pesca di una **nuova serie**, la puntata viene **rimborsata** (`credits += bet`).
-- Se `loadDeck()` fallisce, il pulsante di restart viene riutilizzato con etichetta *Riprova*.
-- `preload()` risolve sia su `onload` sia su `onerror`, evitando blocchi se l'immagine non si carica.
-- Quando il mazzo termina (`remaining === 0`), `drawCard()` richiama `reshuffle()` (endpoint `/shuffle/` sul mazzo esistente) e svuota lo storico.
+## Il menu
 
-### Animazione flip
+Il menu è una griglia di card, una per gioco, con difficoltà, descrizione e record personale. Il file `home_page.js` fa due cose:
 
-La carta è composta da due facce (`.face-cover` e `.face-card`) dentro `.flipper` con `transform-style: preserve-3d`. La classe `.flipped` applica `rotateY(180deg)`; `backface-visibility: hidden` nasconde la faccia opposta. `FLIP_MS` in JavaScript deve restare sincronizzato con la durata della `transition` in `redBlack.css` (`0.7s`).
+- legge dal `localStorage` i record di Red or Black, High-Low e Black Jack (se non c'è niente mostra `0`);
+- collega il pulsante di reset, che cancella i record salvati.
 
-### Modalità prova e tutorial
+## Red or Black
 
-**Tutorial** (`<dialog id="tutorial">`)
+**Regole**
 
-- 7 passi (`.tut-step`), navigazione con pulsanti, pallini (`.tut-dot`, generati dinamicamente) e tasti ← / →.
-- Chiusura con il pulsante ✕, con `Esc` (comportamento nativo di `<dialog>`) o cliccando sul backdrop.
-- Al primo accesso il pulsante `i` mostra l'animazione `ring` finché il tutorial non viene aperto (flag `red_black_tutorial_seen`).
-- L'ultimo passo espone il pulsante *Prova il gioco*, che avvia la modalità prova.
+1. Si parte con 100 crediti.
+2. Scegli una puntata tra 5, 10, 25 e 50.
+3. Prima che la carta si giri, prevedi il **colore** (rosso o nero) oppure il **seme**.
+4. Se indovini, il moltiplicatore della serie cresce:
 
-**Modalità prova** (`startPractice` / `exitPractice`)
+| Previsione | Probabilità | Moltiplicatore |
+|------------|-------------|----------------|
+| Colore     | circa 50%   | x1,95          |
+| Seme       | circa 25%   | x3,9           |
 
-- Salva uno `snapshot` dello stato reale, quindi imposta crediti finti (100), mazzo generato localmente (`buildPracticeDeck`: 52 carte, shuffle Fisher-Yates) e `deckId = "practice"`.
-- Non scrive su `localStorage` (`saveCredits()` e l'aggiornamento di `bestMultiplier` controllano `practice`).
-- A ogni azione mostra una **didascalia** posizionata accanto all'elemento premuto (`showCaption`), con calcolo di posizione relativo al `#board` e variante laterale/sopra/sotto.
-- `exitPractice()` ripristina integralmente lo `snapshot`; se non esisteva un mazzo reale (`deckId === null`) ne carica uno nuovo.
+5. Dopo ogni vittoria puoi **incassare** oppure **continuare** a rischiare.
+6. Se sbagli perdi la vincita della serie e il moltiplicatore torna a 1,00x.
+7. Se i crediti scendono sotto 5 e non hai una serie in corso, la partita è finita e compare *Ricomincia*.
 
-### Formattazione numerica
+La puntata viene pagata alla prima previsione della serie, non quando incassi, e durante una serie non puoi cambiarla.
 
-- `fmtNum(n)`: sostituisce il punto decimale con la virgola (es. `1,95`).
-- `fmtMult(m)`: due decimali + suffisso `x` (es. `3,80x`).
+**Tutorial e modalità prova.** Il pulsante `i` apre un tutorial di 7 passi, che si sfoglia con i pulsanti, con i pallini o con le frecce ← e →, e si chiude con ✕, con `Esc` o cliccando fuori. La prima volta il pulsante pulsa per farsi notare. Alla fine del tutorial c'è *Prova il gioco*: una modalità di prova con crediti finti e un mazzo generato sul tuo computer. Non tocca i tuoi record, e quando esci ritrovi la partita com'era.
 
----
+**Dettagli tecnici utili**
 
-## Gioco: High-Low
+- Un controllo impedisce di cliccare più volte mentre la carta si gira o è in corso una richiesta di rete.
+- Se la rete cade proprio all'inizio di una serie, la puntata ti viene restituita.
+- Se il caricamento del mazzo fallisce, il pulsante diventa *Riprova*.
+- Quando il mazzo finisce, viene rimescolato in automatico.
+- Il flip della carta dura 0,7 secondi: la costante `FLIP_MS` in `redBlack.js` deve restare allineata alla `transition` in `redBlack.css`.
 
-**File:** `highLow/highLow.html`, `highLow.css`, `highLow.js`
+## High-Low
 
-### Regole
+**Regole**
 
-1. Viene mostrata una carta scoperta.
-2. Il giocatore indovina se la **successiva** sarà **più alta** (`▲`) o **più bassa** (`▼`).
-3. L'Asso è il valore più alto (`ACE = 14`).
-4. Risposta corretta: la serie (`streak`) aumenta di 1 e il punteggio cresce di `streak × 10`.
-5. Risposta errata: la serie torna a 0 (il punteggio resta).
-6. **Valori uguali**: la serie non viene azzerata né incrementata e non vengono assegnati punti.
-7. Quando il mazzo è esaurito viene mostrato il punteggio finale e la miglior serie della partita.
+1. Vedi una carta scoperta.
+2. Indovina se la prossima sarà più alta (▲) o più bassa (▼). L'Asso vale più di tutte (14) e i semi non contano.
+3. Se indovini, la serie sale di 1 e guadagni `serie × 10` punti.
+4. Se sbagli, la serie riparte da 0, ma il punteggio resta.
+5. Se le due carte hanno lo stesso valore, non succede nulla: niente punti e la serie non cambia.
+6. La partita finisce quando le 52 carte sono state pescate: vedi il punteggio finale e la tua serie migliore. Il mazzo non viene mai rimescolato, quindi nessuna carta esce due volte.
 
-### Mappa dei valori
+## Black Jack
 
-```js
-const CARD_VALUES = {
-  "2": 2, ..., "10": 10,
-  "JACK": 11, "QUEEN": 12, "KING": 13, "ACE": 14
-};
-```
+**Regole**
 
-I semi non influenzano il confronto.
+1. Parti con 100 crediti e scegli una puntata tra 5, 10, 25 e 50.
+2. Ricevi due carte scoperte. Il banco ne riceve due, una delle quali coperta.
+3. Avvicinati a 21 senza superarlo. Le figure valgono 10, l'asso vale 1 oppure 11, a seconda di cosa ti conviene.
+4. Puoi chiedere **Carta**, fermarti con **Stai**, oppure **Raddoppiare**: puntata doppia, una sola carta in più e poi tocca al banco. Il raddoppio è possibile solo con le prime due carte e se hai crediti a sufficienza.
+5. Il banco pesca finché non arriva almeno a 17.
+6. Un Black Jack (21 con le prime due carte) paga 3:2. Il pareggio restituisce la puntata.
+7. Il mazzo viene rimescolato quando restano meno di 15 carte.
 
-### Stato applicativo
+In più il gioco tiene il conto della **serie vincente** e ne salva il record. Il Black Jack qui è volutamente semplice: non ci sono split né assicurazione.
 
-| Variabile          | Descrizione                                                 |
-|--------------------|-------------------------------------------------------------|
-| `deckId`           | ID del mazzo remoto                                         |
-| `currentCard`      | Carta attualmente visibile                                  |
-| `streak`           | Serie corrente di risposte corrette                         |
-| `score`            | Punteggio della partita                                     |
-| `game_best_streak` | Miglior serie della partita corrente (mostrata a fine mazzo)|
-| `bestStreak`       | Record storico di serie (persistito)                        |
-| `bestScore`        | Record storico di punteggio (persistito)                    |
-| `scoreTimeout`     | Handle del timer che nasconde l'indicatore `+N`             |
+Come negli altri giochi, se la rete fallisce a metà mano la puntata viene restituita (o il raddoppio annullato), e se il banco non riesce a pescare puoi semplicemente premere di nuovo *Stai*.
 
-### Funzioni principali
+## Cosa viene salvato nel browser
 
-| Funzione                | Responsabilità                                                                 |
-|-------------------------|--------------------------------------------------------------------------------|
-| `initGame()`            | Crea un nuovo mazzo pescando subito 1 carta, azzera serie/punteggio           |
-| `makeGuess(guess)`      | Pesca la carta successiva, confronta i valori, aggiorna stato e UI            |
-| `updateBestRecords()`   | Aggiorna e persiste i record di serie e punteggio                              |
-| `showScoreIncrement(n)` | Mostra per 1,5 s l'indicatore `+N` accanto al punteggio                        |
-| `renderCard(card)`      | Inserisce l'immagine della carta in `#card-slot`                               |
-| `setLoadingState(bool)` | Abilita/disabilita i pulsanti `▲` e `▼`                                        |
+| Chiave                        | Scritta da   | Cosa contiene                         |
+|-------------------------------|--------------|---------------------------------------|
+| `red_black_credits`           | redBlack.js  | Crediti attuali                       |
+| `red_black_best_credits`      | redBlack.js  | Record di crediti                     |
+| `red_black_best_multiplier`   | redBlack.js  | Record di moltiplicatore              |
+| `red_black_tutorial_seen`     | redBlack.js  | `"1"` se hai già aperto il tutorial   |
+| `high_low_best_streak`        | highLow.js   | Record di serie                       |
+| `high_low_best_score`         | highLow.js   | Record di punteggio                   |
+| `black_jack_credits`          | blackJack.js | Crediti attuali                       |
+| `black_jack_best_credits`     | blackJack.js | Record di crediti                     |
+| `black_jack_best_streak`      | blackJack.js | Record di serie vincente              |
 
-Il mazzo **non** viene rimescolato: la partita termina all'esaurimento delle 52 carte (nessuna ripetizione di carte).
+Il menu legge `red_black_best_credits`, `high_low_best_score` e `black_jack_best_credits`.
 
----
+Il pulsante di reset cancella i record, ma **non** i crediti attuali: `red_black_credits`, `black_jack_credits` e il flag del tutorial restano dove sono.
 
-## Giochi non ancora implementati
+## Le carte: Deck of Cards API
 
-`blackJack/blackJack.html`, `blackJack/blackJack.js`, `klondike/klondike.html` e `klondike/klondike.js` sono attualmente vuoti. Le card nel menu mostrano già il contenuto descrittivo e un record segnaposto (`#best-black-jack`, `#best-klondike`), ma nessuna logica è collegata a questi elementi.
+Indirizzo di base: `https://deckofcardsapi.com/api/deck`
 
-Per integrarli seguire la convenzione dei giochi esistenti: includere `../style.css` + CSS dedicato, link di ritorno `../index.html`, e salvare il record in `localStorage` con una chiave documentata nella tabella sotto.
+| Chiamata                       | Usata da                   | A cosa serve                          |
+|--------------------------------|----------------------------|---------------------------------------|
+| `/new/draw/?count=1`           | High-Low                   | Crea un mazzo e pesca la prima carta  |
+| `/new/shuffle/?deck_count=1`   | Red or Black, Black Jack   | Crea e mescola un mazzo da 52 carte   |
+| `/{deck_id}/draw/?count=N`     | Tutti                      | Pesca una o più carte                 |
+| `/{deck_id}/shuffle/`          | Red or Black, Black Jack   | Rimescola il mazzo che hai già        |
 
----
-
-## Persistenza: chiavi `localStorage`
-
-| Chiave                         | Scritta da  | Tipo   | Descrizione                                  |
-|--------------------------------|-------------|--------|----------------------------------------------|
-| `red_black_credits`            | redBlack.js | int    | Crediti correnti (ripristinati al rientro)   |
-| `red_black_best_credits`       | redBlack.js | int    | Record di crediti                            |
-| `red_black_best_multiplier`    | redBlack.js | float  | Record di moltiplicatore                     |
-| `red_black_tutorial_seen`      | redBlack.js | `"1"`  | Tutorial già aperto almeno una volta         |
-| `high_low_best_streak`         | highLow.js  | int    | Record di serie                              |
-| `high_low_best_score`          | highLow.js  | int    | Record di punteggio                          |
-
-Chiavi **lette** dal menu (`home_page.js`): `red_or_black_best` e `high_low_best_score`.
-
----
-
-## Integrazione con Deck of Cards API
-
-Base URL: `https://deckofcardsapi.com/api/deck`
-
-| Endpoint                                   | Usato da   | Scopo                                              |
-|--------------------------------------------|------------|----------------------------------------------------|
-| `/new/draw/?count=1`                       | High-Low   | Crea un mazzo e pesca la prima carta               |
-| `/new/shuffle/?deck_count=1`               | Red/Black  | Crea e mescola un mazzo da 52 carte                |
-| `/{deck_id}/draw/?count=1`                 | Entrambi   | Pesca una carta                                    |
-| `/{deck_id}/shuffle/`                      | Red/Black  | Rimescola il mazzo esistente                       |
-
-Oggetto carta restituito (campi utilizzati):
+Di ogni carta usiamo quattro campi:
 
 ```json
 {
@@ -334,69 +155,42 @@ Oggetto carta restituito (campi utilizzati):
 }
 ```
 
-`value` assume i valori `"2"`–`"10"`, `"JACK"`, `"QUEEN"`, `"KING"`, `"ACE"`; `suit` assume `HEARTS`, `DIAMONDS`, `CLUBS`, `SPADES`.
+`value` va da `"2"` a `"10"`, più `"JACK"`, `"QUEEN"`, `"KING"` e `"ACE"`. `suit` può essere `HEARTS`, `DIAMONDS`, `CLUBS` o `SPADES`.
 
-In modalità prova di Red or Black le carte sono generate localmente, con URL immagine costruito come `${IMG_BASE}/${code}.png`, dove `code` = codice valore (`A`, `0` per il 10, `J`, `Q`, `K`, oppure il numero) + iniziale del seme.
+Nella modalità prova di Red or Black le carte sono create in locale e l'immagine ha l'indirizzo `${IMG_BASE}/${code}.png`. Il codice è formato dal valore (`A`, `0` per il 10, `J`, `Q`, `K` o il numero) e dall'iniziale del seme.
 
----
+## Aspetto grafico
 
-## Design system e CSS
+`style.css` contiene i colori e le regole comuni a tutte le pagine:
 
-`style.css` definisce i design token globali (`:root`):
+| Variabile         | Valore                  | Dove si usa                  |
+|-------------------|-------------------------|------------------------------|
+| `--bg-dark`       | `#111e33`               | Sfondo della pagina          |
+| `--bg-card`       | `#1b2d49`               | Card e tavolo di gioco       |
+| `--bg-card-hover` | `#192b45`               | Card del menu al passaggio   |
+| `--text-main`     | `#f8fafc`               | Testo principale             |
+| `--text-muted`    | `#94a3b8`               | Testo secondario             |
+| `--accent`        | `#38bdf8`               | Colore d'accento             |
+| `--accent-red`    | `#f87171`               | Rosso ed errori              |
+| `--border`        | `rgba(148,163,184,.18)` | Bordi                        |
 
-| Variabile          | Valore    | Uso                          |
-|--------------------|-----------|------------------------------|
-| `--bg-dark`        | `#111e33` | Sfondo pagina                |
-| `--bg-card`        | `#1b2d49` | Card e board                 |
-| `--bg-card-hover`  | `#192b45` | Hover delle card del menu    |
-| `--text-main`      | `#f8fafc` | Testo principale             |
-| `--text-muted`     | `#94a3b8` | Testo secondario             |
-| `--accent`         | `#38bdf8` | Colore d'accento             |
-| `--accent-red`     | `#f87171` | Rosso / errore               |
-| `--border`         | `rgba(148,163,184,.18)` | Bordi          |
-
-Contiene inoltre reset globale, layout del body, griglia del menu e componenti condivisi (`.game-card`, `.secondary-btn`, ecc.).
-
-I CSS dei giochi (`redBlack.css`, `highLow.css`) definiscono solo i componenti specifici (board, card-scene, bottoni, tutorial, didascalie). `redBlack.css` definisce `--win` e `--card-w` come variabili locali di `.game-container`. Il layout è responsive con breakpoint a `480px` (card più piccola, padding ridotti).
-
-Convenzione trasversale: l'attributo `[hidden]` è forzato con `display: none !important` in `redBlack.css` per evitare conflitti con `display: flex`.
-
----
+I CSS dei singoli giochi definiscono solo ciò che è specifico di quel gioco (tavolo, carte, pulsanti, tutorial). Il layout si adatta agli schermi piccoli, con un punto di rottura a 480px.
 
 ## Accessibilità
 
-- Regioni live (`role="status"`, `aria-live="polite"`) per messaggi di stato e didascalie.
-- `aria-label` su pulsanti icona (info, chiusura tutorial, semi, pallini del tutorial) e sulle immagini delle carte.
-- Focus visibile (`:focus-visible`) su `.btn`, `.chip`, `.secondary-btn`, `.info-btn`.
-- `<dialog>` nativo per il tutorial (focus trap e chiusura con `Esc` gestiti dal browser).
-- `@media (prefers-reduced-motion: reduce)` riduce o disattiva flip, pop, ring, didascalie animate e animazioni del tutorial.
-- I controlli non utilizzabili sono realmente `disabled` (non solo stilizzati).
+- I messaggi di stato e le didascalie sono "regioni live", così gli screen reader li leggono quando cambiano.
+- I pulsanti con sole icone hanno un `aria-label`.
+- Il focus da tastiera è sempre visibile.
+- Il tutorial usa il `<dialog>` nativo, quindi `Esc` e la gestione del focus li fa il browser.
+- Chi ha attivato "riduci animazioni" nel sistema trova flip, effetti e tutorial senza movimento.
+- I pulsanti che non si possono usare sono davvero disabilitati, non solo grigi.
 
----
+## Cose da sistemare
 
-## Problemi noti e miglioramenti proposti
-
-Elementi emersi dall'analisi del codice:
-
-1. **Chiavi `localStorage` non allineate tra menu e giochi.**
-   - Il menu legge `red_or_black_best`, ma Red or Black scrive `red_black_best_credits` e `red_black_best_multiplier`: il record in home resta sempre `0`.
-   - Il pulsante di reset rimuove `red_or_black_best` e `high_low_best`, mentre High-Low scrive `high_low_best_score` e `high_low_best_streak`: il reset non cancella nulla di reale. Anche `red_black_credits`, `red_black_best_credits` e `red_black_best_multiplier` non vengono azzerati.
-   - **Fix suggerito:** centralizzare le chiavi in un oggetto costante condiviso e fare in modo che `resetBtn` rimuova tutte le chiavi elencate nella tabella di persistenza.
-
-2. **Elementi del menu senza logica.** `#best-black-jack` e `#best-klondike` non sono aggiornati da `home_page.js` (e i giochi relativi non esistono ancora).
-
-3. **High-Low, fine mazzo.** In `makeGuess`, quando `data.cards.length === 0` la funzione esce senza chiamare `setLoadingState(false)`: è voluto (partita finita), ma i pulsanti restano disabilitati e l'unica via è *Gioca di nuovo*. Inoltre il ramo non verifica `data.success`.
-
-4. **High-Low, ID duplicati/markup.** L'elemento `#increment-score` è uno `<span>` dentro `.stats-panel` senza stile dedicato; il `<script>` ha corpo vuoto con whitespace (innocuo, ma ripulibile).
-
-5. **Probabilità reali in Red or Black.** Le estrazioni sono senza reinserimento sullo stesso mazzo, quindi le probabilità effettive variano leggermente rispetto al 50%/25% teorici man mano che il mazzo si consuma. I fattori `x1,95` e `x3,9` corrispondono a un ritorno teorico del 97,5% su probabilità fisse.
-
-6. **Dipendenza da servizio esterno.** Nessun fallback offline per High-Low (Red or Black ha già un generatore locale usato in modalità prova, riutilizzabile anche come fallback).
-
-7. **Placeholder** per Black Jack e Klondike da implementare.
-
----
-
-## Licenza
-
-Da definire.
+- **Klondike non esiste ancora.** La card nel menu e il suo record (`#best-klondike`) sono solo segnaposto.
+- **Il reset non azzera i crediti attuali** di Red or Black e Black Jack, solo i record.
+- **High-Low a fine mazzo:** quando le carte finiscono i pulsanti ▲ e ▼ restano disabilitati. Succede di proposito, ma l'unica uscita è *Gioca di nuovo*. Inoltre, in quel punto non viene controllato `data.success` della risposta.
+- **High-Low, piccoli ritocchi:** l'indicatore `#increment-score` non ha uno stile suo e il `<script>` ha un corpo con soli spazi bianchi. Niente di grave, ma si può ripulire.
+- **Probabilità in Red or Black:** le carte si pescano senza reinserimento, quindi con il mazzo che si consuma le probabilità reali si spostano un po' dal 50% e dal 25% teorici. I moltiplicatori x1,95 e x3,9 corrispondono a un ritorno teorico del 97,5% solo con probabilità fisse.
+- **Dipendenza da un servizio esterno:** senza connessione High-Low e Black Jack non partono. Il generatore locale di Red or Black (usato nella modalità prova) potrebbe diventare un piano B per tutti.
+- **Chiavi del `localStorage` sparse nel codice:** sarebbe più comodo tenerle in un unico oggetto condiviso, così menu, reset e giochi non rischiano di disallinearsi di nuovo.
