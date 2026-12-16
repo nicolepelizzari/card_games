@@ -11,7 +11,6 @@ L'interfaccia è tutta in italiano.
 | Red or Black | Pronto           | Indovina colore o seme della prossima carta. C'è un tutorial.  |
 | High-Low     | Pronto           | Indovina se la carta successiva sarà più alta o più bassa.     |
 | Black Jack   | Pronto           | Avvicinati a 21 e batti il banco, con raddoppio e serie vincente. |
-| Klondike     | Da fare          | La card è nel menu, ma la pagina è ancora vuota.               |
 
 ## Come si avvia
 
@@ -43,8 +42,7 @@ Serve una connessione a internet, perché mazzo, estrazioni e immagini delle car
     │
     ├── redBlack/           # redBlack.html, redBlack.css, redBlack.js
     ├── highLow/            # highLow.html, highLow.css, highLow.js
-    ├── blackJack/          # blackJack.html, blackJack.css, blackJack.js
-    └── klondike/           # klondike.html, klondike.js (ancora vuoti)
+    └── blackJack/          # blackJack.html, blackJack.css, blackJack.js
 ```
 
 Ogni gioco è una pagina a sé, con il suo CSS e il suo JS. Le pagine caricano prima `../style.css` e poi il proprio foglio di stile, e il link "Torna al menu" punta a `../index.html`: se sposti le cartelle, ricordati di aggiornare questi percorsi.
@@ -185,12 +183,3 @@ I CSS dei singoli giochi definiscono solo ciò che è specifico di quel gioco (t
 - Chi ha attivato "riduci animazioni" nel sistema trova flip, effetti e tutorial senza movimento.
 - I pulsanti che non si possono usare sono davvero disabilitati, non solo grigi.
 
-## Cose da sistemare
-
-- **Klondike non esiste ancora.** La card nel menu e il suo record (`#best-klondike`) sono solo segnaposto.
-- **Il reset non azzera i crediti attuali** di Red or Black e Black Jack, solo i record.
-- **High-Low a fine mazzo:** quando le carte finiscono i pulsanti ▲ e ▼ restano disabilitati. Succede di proposito, ma l'unica uscita è *Gioca di nuovo*. Inoltre, in quel punto non viene controllato `data.success` della risposta.
-- **High-Low, piccoli ritocchi:** l'indicatore `#increment-score` non ha uno stile suo e il `<script>` ha un corpo con soli spazi bianchi. Niente di grave, ma si può ripulire.
-- **Probabilità in Red or Black:** le carte si pescano senza reinserimento, quindi con il mazzo che si consuma le probabilità reali si spostano un po' dal 50% e dal 25% teorici. I moltiplicatori x1,95 e x3,9 corrispondono a un ritorno teorico del 97,5% solo con probabilità fisse.
-- **Dipendenza da un servizio esterno:** senza connessione High-Low e Black Jack non partono. Il generatore locale di Red or Black (usato nella modalità prova) potrebbe diventare un piano B per tutti.
-- **Chiavi del `localStorage` sparse nel codice:** sarebbe più comodo tenerle in un unico oggetto condiviso, così menu, reset e giochi non rischiano di disallinearsi di nuovo.
