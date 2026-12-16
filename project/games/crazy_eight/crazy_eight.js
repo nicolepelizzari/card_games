@@ -134,6 +134,7 @@ function applyCardEffect(card, actor) {
 
 function playCard(card, actor) {
   const hand = actor === "player" ? state.playerHand : state.botHand;
+  const opponent = actor === "player" ? "bot" : "player";
   const idx = hand.findIndex((c) => c.code === card.code);
   if (idx === -1) return;
 
@@ -156,6 +157,9 @@ function playCard(card, actor) {
     const chosenSuit = chooseBestBotSuit(state.botHand);
     state.activeSuit = chosenSuit;
     const extraMsg = applyCardEffect(played, "bot");
+    if (played.value !== "JACK") {
+      state.currentTurn = "player";
+    }
     statusMsgEl.textContent = `Il Bot ha giocato 8 di ${SUIT_LABELS[played.suit]} e scelto ${SUIT_LABELS[chosenSuit]}${extraMsg}`;
     render();
     scheduleBotTurnIfNeeded();
@@ -163,6 +167,10 @@ function playCard(card, actor) {
   }
 
   const extraMsg = applyCardEffect(played, actor);
+  if (played.value !== "JACK") {
+    state.currentTurn = opponent;
+  }
+
   const who = actor === "player" ? "Hai giocato" : "Il Bot ha giocato";
   statusMsgEl.textContent = `${who} ${played.value} di ${SUIT_LABELS[played.suit]}${extraMsg}`;
   render();
