@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Black Jack — Sala Carte Solitaria</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="blackJack.css" />
+</head>
+<body>
+  <main class="game-container">
+
+    <div class="top-bar">
+      <a href="../index.html" class="back-link">← Torna al Menu</a>
+      <span id="deck-remaining" class="difficulty">Carte nel mazzo: --</span>
+    </div>
+
+    <p class="rule-hint">
+      Avvicinati a 21 senza superarlo e batti il banco. Il banco pesca fino a 17.
+      Il Black Jack paga 3:2, le figure valgono 10 e l'asso 1 oppure 11.
+    </p>
+
+    <section id="board" class="board">
+      <h2>Black Jack</h2>
+
+      <div class="stats-panel">
+        <div>Crediti record: <strong id="best-credits">100</strong></div>
+        <div>Serie vincente record: <strong id="best-streak">0</strong></div>
+      </div>
+
+      <div class="hand-area" id="dealer-area">
+        <div class="hand-label">Banco <span id="dealer-total" class="total">--</span></div>
+        <div id="dealer-hand" class="hand" aria-label="Carte del banco">
+          <div class="card-placeholder"></div>
+          <div class="card-placeholder"></div>
+        </div>
+      </div>
+
+      <div id="status-msg" role="status" aria-live="polite">Preparazione del mazzo...</div>
+
+      <div class="hand-area" id="player-area">
+        <div id="player-hand" class="hand" aria-label="Le tue carte">
+          <div class="card-placeholder"></div>
+          <div class="card-placeholder"></div>
+        </div>
+        <div class="hand-label">Tu <span id="player-total" class="total">--</span></div>
+      </div>
+
+      <div id="bet-controls" class="bet-controls">
+        <div class="bet-row">
+          <span class="bet-label">Puntata</span>
+          <div id="bet-options" class="bet-options">
+            <button class="chip" data-bet="5">5</button>
+            <button class="chip" data-bet="10">10</button>
+            <button class="chip" data-bet="25">25</button>
+            <button class="chip" data-bet="50">50</button>
+          </div>
+        </div>
+        <button id="btn-deal" class="btn btn-deal" disabled>Distribuisci</button>
+      </div>
+
+      <div id="action-btns" class="action-btns" hidden>
+        <button id="btn-hit" class="btn btn-hit" disabled>Carta</button>
+        <button id="btn-stand" class="btn btn-stand" disabled>Stai</button>
+        <button id="btn-double" class="btn btn-double" disabled>Raddoppia</button>
+      </div>
+
+      <div class="stats-panel">
+        <div>Crediti: <strong id="credits">100</strong></div>
+        <div>Puntata: <strong id="bet-display">10</strong></div>
+        <div>Serie vincente: <strong id="streak">0</strong></div>
+      </div>
+
+      <button id="btn-restart" class="secondary-btn btn-reset" style="display: none;">Ricomincia</button>
+    </section>
+  </main>
+
+  <script src="blackJack.js"></script>
+</body>
+</html>
