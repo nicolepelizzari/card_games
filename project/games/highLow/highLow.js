@@ -59,7 +59,6 @@ function updateBestRecords() {
 async function initGame() {
   setLoadingState(true);
   statusMsgEl.textContent = "Mescolando il mazzo...";
-  btnRestart.style.display = "none";
   incrementScoreEl.style.display = "none";
   clearTimeout(scoreTimeout);
 
@@ -82,7 +81,6 @@ async function initGame() {
     setLoadingState(false);
   } catch (error) {
     statusMsgEl.textContent = "Impossibile caricare il mazzo. Riprova.";
-    btnRestart.style.display = "inline-block";
     console.error("Errore:", error);
   }
 }
@@ -98,7 +96,6 @@ async function makeGuess(guess) {
 
     if (data.cards.length === 0 ) {
       statusMsgEl.textContent = `Mazzo completato! Punteggio finale: ${score} | Miglior serie: ${game_best_streak}`;
-      btnRestart.style.display = "inline-block";
       return;
     }
 

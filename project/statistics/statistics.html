@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Statistiche — DeckOfSolitaire</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="statistics.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <button
+      type="button"
+      id="menu-toggle"
+      class="menu-btn"
+      aria-controls="side-menu"
+      aria-expanded="false"
+    >
+      ☰ Menu
+    </button>
+  </header>
+
+  <div id="menu-backdrop" class="menu-backdrop" hidden></div>
+
+  <aside id="side-menu" class="side-menu" aria-label="Menu principale">
+    <div class="side-menu-header">
+      <h2>Menu</h2>
+      <button type="button" id="menu-close" class="menu-btn" aria-label="Chiudi menu">
+        ✕
+      </button>
+    </div>
+
+    <nav class="side-nav">
+      <a href="index.html">Giochi</a>
+      <a href="statistiche.html">Statistiche</a>
+      <a href="impostazioni.html">Impostazioni</a>
+      <a href="video.html">Video spiegazioni</a>
+    </nav>
+  </aside>
+
+  <main class="menu-container">
+    <header class="menu-header">
+      <h1>Statistiche</h1>
+      <p>Record e dati salvati in locale per ciascun gioco</p>
+    </header>
+
+    <section class="games-grid" aria-label="Statistiche per gioco">
+      <!-- 1. RED OR BLACK -->
+      <section class="game-card" aria-labelledby="title-red-black">
+        <div class="card-top">
+          <span class="suit-tag red">♥ ♦</span>
+          <span class="difficulty">Red or Black</span>
+        </div>
+        <div>
+          <h2 id="title-red-black">Red or Black</h2>
+          <p>Riepilogo dei risultati salvati per questo gioco.</p>
+        </div>
+        <div class="stat-rows">
+          <div class="stat-row">
+            <span>Punteggio record</span>
+            <strong id="rb-best">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Moltiplicatore record</span>
+            <strong id="rb-wins">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Partite giocate</span>
+            <strong id="rb-played">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. HIGH-LOW -->
+      <section class="game-card" aria-labelledby="title-high-low">
+        <div class="card-top">
+          <span class="suit-tag">▲ ▼</span>
+          <span class="difficulty">High-Low</span>
+        </div>
+        <div>
+          <h2 id="title-high-low">High-Low</h2>
+          <p>Riepilogo dei risultati salvati per questo gioco.</p>
+        </div>
+        <div class="stat-rows">
+          <div class="stat-row">
+            <span>Punteggio record</span>
+            <strong id="high_low_best_score">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Streak record</span>
+            <strong id="high_low_best_streak">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Partite giocate</span>
+            <strong id="hl-played">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. BLACK JACK -->
+      <section class="game-card" aria-labelledby="title-black-jack">
+        <div class="card-top">
+          <span class="suit-tag">🃏 ♠️</span>
+          <span class="difficulty">Black Jack</span>
+        </div>
+        <div>
+          <h2 id="title-black-jack">Black Jack</h2>
+          <p>Riepilogo dei risultati salvati per questo gioco.</p>
+        </div>
+        <div class="stat-rows">
+          <div class="stat-row">
+            <span>Partite giocate</span>
+            <strong id="bj-played">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Vittorie</span>
+            <strong id="bj-wins">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CRAZY EIGHT -->
+      <section class="game-card" aria-labelledby="title-crazy-eight">
+        <div class="card-top">
+          <span class="suit-tag">♦️ 🂡</span>
+          <span class="difficulty">Crazy eight</span>
+        </div>
+        <div>
+          <h2 id="title-crazy-eight">Crazy eight</h2>
+          <p>Riepilogo dei risultati salvati per questo gioco.</p>
+        </div>
+        <div class="stat-rows">
+          <div class="stat-row">
+            <span>Record</span>
+            <strong id="ce-best">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Partite giocate</span>
+            <strong id="ce-played">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Vittorie</span>
+            <strong id="ce-wins">0</strong>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <div class="menu-footer">
+      <button type="button" id="reset-stats" class="secondary-btn">Azzera statistiche</button>
+    </div>
+  </main>
+
+  <script src="statistiche.js" defer></script>
+  <script src="../menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video spiegazioni — DeckOfSolitaire</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="videos.css" />
+  <script src="video.js" defer></script>
+  <script src="menu.js" defer></script>
+</head>
+<body>
+  <header class="top-bar">
+    <button type="button" id="menu-toggle" class="menu-btn" aria-controls="side-menu" aria-expanded="false">
+      ☰ Menu
+    </button>
+  </header>
+
+  <div id="menu-backdrop" class="menu-backdrop" hidden></div>
+  <aside id="side-menu" class="side-menu" aria-label="Menu principale">
+    <div class="side-menu-header">
+      <h2>Menu</h2>
+      <button type="button" id="menu-close" class="menu-btn" aria-label="Chiudi menu">✕</button>
+    </div>
+    <nav class="side-nav">
+      <a href="index.html">Giochi</a>
+      <a href="statistiche.html">Statistiche</a>
+      <a href="impostazioni.html">Impostazioni</a>
+      <a href="video.html">Video spiegazioni</a>
+    </nav>
+  </aside>
+
+  <main class="videos-page">
+    <header class="videos-header">
+      <h1>Video spiegazioni</h1>
+      <p>Link e anteprime YouTube per conoscere le regole</p>
+    </header>
+
+    <section id="videos-list" class="videos-two-col" aria-label="Video per gioco"></section>
+  </main>
+</body>
+</html>

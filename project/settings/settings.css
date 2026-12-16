@@ -1,0 +1,61 @@
+.settings-page {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 2.25rem 1.25rem 3rem;
+}
+
+.settings-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.settings-header p {
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+}
+
+.settings-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.25rem 1.2rem;
+}
+
+.setting-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.setting-option:last-child {
+  border-bottom: none;
+}
+
+.setting-option strong {
+  display: block;
+  font-size: 0.98rem;
+}
+
+.setting-option small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  margin-top: 0.15rem;
+}
+
+.settings-select {
+  background: var(--bg-dark);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.45rem 0.65rem;
+}
+
+.settings-footer {
+  margin-top: 1.75rem;
+  display: flex;
+  justify-content: center;
+}

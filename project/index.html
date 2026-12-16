@@ -7,6 +7,36 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <header class="top-bar">
+    <button
+      type="button"
+      id="menu-toggle"
+      class="menu-btn"
+      aria-controls="side-menu"
+      aria-expanded="false"
+    >
+      ☰ Menu
+    </button>
+  </header>
+
+  <div id="menu-backdrop" class="menu-backdrop" hidden></div>
+
+  <aside id="side-menu" class="side-menu" aria-label="Menu principale">
+    <div class="side-menu-header">
+      <h2>Menu</h2>
+      <button type="button" id="menu-close" class="menu-btn" aria-label="Chiudi menu">
+        ✕
+      </button>
+    </div>
+
+    <nav class="side-nav">
+      <a href="index.html">Giochi</a>
+      <a href="./statistics/statistics.html">Statistiche</a>
+      <a href="./settings/settings.html">Impostazioni</a>
+      <a href="./video/video.html">Video spiegazioni</a>
+    </nav>
+  </aside>
+
   <main class="menu-container">
     <header class="menu-header">
       <h1>DeckOfSolitaire</h1>
@@ -14,7 +44,7 @@
     </header>
 
     <section class="games-grid" aria-label="Giochi disponibili">
-      <a class="game-card" href="./redBlack/redBlack.html">
+      <a class="game-card" href="./games/redBlack/redBlack.html">
         <div class="card-top">
           <span class="suit-tag red">♥ ♦</span>
           <span class="difficulty">Facile · Rapido</span>
@@ -23,11 +53,11 @@
         <p>Indovina il colore della prossima carta, fai crescere il bottino del turno e incassa prima di rischiare troppo.</p>
         <div class="card-footer">
           <span>Record: <strong id="best-red-black">0</strong></span>
-          <span class="cta" >Gioca →</span>
+          <span class="cta">Gioca →</span>
         </div>
       </a>
 
-      <a class="game-card" href="./highLow/highLow.html">
+      <a class="game-card" href="./games/highLow/highLow.html">
         <div class="card-top">
           <span class="suit-tag">▲ ▼</span>
           <span class="difficulty">Bilanciato · Tattico</span>
@@ -36,11 +66,11 @@
         <p>Valuta la carta scoperta e indovina se la successiva sarà più alta o più bassa per allungare la serie.</p>
         <div class="card-footer">
           <span>Punteggio record: <strong id="high_low_best_score">0</strong></span>
-          <span class="cta" >Gioca →</span>
+          <span class="cta">Gioca →</span>
         </div>
       </a>
 
-      <a class="game-card" href="./blackJack/blackJack.html">
+      <a class="game-card" href="./games/blackJack/blackJack.html">
         <div class="card-top">
           <span class="suit-tag">🃏 ♠️</span>
           <span class="difficulty">Strategico · Adrenalinico</span>
@@ -49,33 +79,29 @@
         <p>Sfida il banco puntando al 21: calcola il punteggio, gestisci il rischio e decidi quando fermarti.</p>
         <div class="card-footer">
           <span>Record: <strong id="best-black-jack">0</strong></span>
-          <span class="cta" >Gioca →</span>
+          <span class="cta">Gioca →</span>
         </div>
       </a>
 
-    <a class="game-card" href="./klondike/klondike.html">
+      <a class="game-card" href="./games/crazy_eight/crazy_eight.html">
         <div class="card-top">
           <span class="suit-tag">♦️ 🂡</span>
-          <span class="difficulty"> Logico · Classico</span>
+          <span class="difficulty">Divertente · Classico</span>
         </div>
-        <h2>Klondike</h2>
-        <p>Libera le carte coperte, ordina le colonne alternando rosso e nero e ricostruisci i quattro semi dall'Asso al Re.</p>
+        <h2>Crazy eight</h2>
+        <p>Sfida un bot in una versione rivisitata del rinomato gioco UNO, facendo attenzione alle carte speciali.</p>
         <div class="card-footer">
           <span>Record: <strong id="best-klondike">0</strong></span>
-          <span class="cta" >Gioca →</span>
+          <span class="cta">Gioca →</span>
         </div>
       </a>
     </section>
-
-    <br>
-
-    
 
     <div class="menu-footer">
       <button type="button" id="reset-records" class="secondary-btn">Azzera record locali</button>
     </div>
   </main>
 
-<script src="home_page.js"></script>
+  <script src="home_page.js"></script>
 </body>
 </html>

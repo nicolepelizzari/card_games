@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Impostazioni — DeckOfSolitaire</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="settings.css" />
+  <script src="impostazioni.js" defer></script>
+  <script src="menu.js" defer></script>
+</head>
+<body>
+  <header class="top-bar">
+    <button type="button" id="menu-toggle" class="menu-btn" aria-controls="side-menu" aria-expanded="false">
+      ☰ Menu
+    </button>
+  </header>
+
+  <div id="menu-backdrop" class="menu-backdrop" hidden></div>
+  <aside id="side-menu" class="side-menu" aria-label="Menu principale">
+    <div class="side-menu-header">
+      <h2>Menu</h2>
+      <button type="button" id="menu-close" class="menu-btn" aria-label="Chiudi menu">✕</button>
+    </div>
+    <nav class="side-nav">
+      <a href="index.html">Giochi</a>
+      <a href="statistiche.html">Statistiche</a>
+      <a href="impostazioni.html">Impostazioni</a>
+      <a href="video.html">Video spiegazioni</a>
+    </nav>
+  </aside>
+
+  <main class="settings-page">
+    <header class="settings-header">
+      <h1>Impostazioni</h1>
+      <p>Preferenze salvate nel browser</p>
+    </header>
+
+    <section class="settings-panel">
+      <label class="setting-option" for="opt-show-records">
+        <span>
+          <strong>Mostra record nella home</strong>
+          <small>Visualizza i punteggi record sulle card dei giochi</small>
+        </span>
+        <input type="checkbox" id="opt-show-records" />
+      </label>
+
+      <label class="setting-option" for="opt-confirm-reset">
+        <span>
+          <strong>Conferma azzeramento</strong>
+          <small>Chiede conferma prima di cancellare i record</small>
+        </span>
+        <input type="checkbox" id="opt-confirm-reset" />
+      </label>
+
+      <div class="setting-option">
+        <span>
+          <strong>Ordinamento card</strong>
+          <small>Ordine di visualizzazione dei giochi</small>
+        </span>
+        <select id="opt-sort" class="settings-select">
+          <option value="default">Predefinito</option>
+          <option value="alpha">Alfabetico (A–Z)</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="settings-footer">
+      <button type="button" id="opt-reset" class="secondary-btn">Ripristina predefinite</button>
+    </div>
+  </main>
+</body>
+</html>
