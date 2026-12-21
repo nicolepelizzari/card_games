@@ -6,13 +6,17 @@
   <title>Black Jack — Sala Carte Solitaria</title>
   <link rel="stylesheet" href="../../style.css" />
   <link rel="stylesheet" href="blackJack.css" />
+  <link rel="stylesheet" href="../tutorial.css" />
 </head>
 <body>
   <main class="game-container">
 
     <div class="top-bar">
       <a href="../../index.html" class="back-link">← Torna al Menu</a>
-      <span id="deck-remaining" class="difficulty">Carte nel mazzo: --</span>
+      <div class="top-right">
+        <button type="button" id="btn-info" class="info-btn" aria-label="Come si gioca" title="Come si gioca">i</button>
+        <span id="deck-remaining" class="difficulty">Carte nel mazzo: --</span>
+      </div>
     </div>
 
     <p class="rule-hint">
@@ -75,6 +79,152 @@
     </section>
   </main>
 
+  <dialog id="tutorial" class="tutorial" aria-label="Come si gioca" data-seen-key="black_jack_tutorial_seen">
+    <div class="tut-head">
+      <span id="tut-progress">Passo 1 di 7</span>
+      <button type="button" id="tut-close" class="tut-close" aria-label="Chiudi">✕</button>
+    </div>
+
+    <div class="tut-body">
+
+      <section class="tut-step">
+        <div class="tut-visual">
+          <div class="demo-col">
+            <span class="demo-tag">Banco <span class="demo-total">17</span></span>
+            <div class="demo-hand">
+              <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/9C.png" alt="9 di fiori" /></div>
+              <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/8D.png" alt="8 di quadri" /></div>
+            </div>
+          </div>
+          <div class="demo-col">
+            <span class="demo-tag">Tu <span class="demo-total good">19</span></span>
+            <div class="demo-hand">
+              <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/KH.png" alt="Re di cuori" /></div>
+              <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/9S.png" alt="9 di picche" /></div>
+            </div>
+          </div>
+        </div>
+        <h3>Obiettivo: battere il banco</h3>
+        <p>Avvicinati il più possibile a <mark class="hl">21</mark> senza superarlo e chiudi con un totale più alto di quello del <mark class="hl">banco</mark>.</p>
+        <p>Parti con <mark class="hl">100 crediti</mark>: scegli una puntata da 5, 10, 25 o 50 e premi Distribuisci.</p>
+      </section>
+
+      <section class="tut-step" hidden>
+        <div class="tut-visual">
+          <div class="demo-option">
+            <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/7C.png" alt="7 di fiori" /></div>
+            <span class="demo-tag">dal 2 al 10:<br />il loro numero</span>
+          </div>
+          <div class="demo-option">
+            <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/KS.png" alt="Re di picche" /></div>
+            <span class="demo-tag">Fante, Regina, Re:<br />10</span>
+          </div>
+          <div class="demo-option">
+            <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/AH.png" alt="Asso di cuori" /></div>
+            <span class="demo-tag">Asso:<br />11 oppure 1</span>
+          </div>
+        </div>
+        <h3>Quanto valgono le carte</h3>
+        <p>L'asso vale <mark class="hl">11</mark>; se con 11 supereresti 21, conta <mark class="hl">1</mark> in automatico.</p>
+        <p>Il totale di ogni mano è già calcolato e lo vedi accanto alle carte.</p>
+      </section>
+
+      <section class="tut-step" hidden>
+        <div class="tut-visual">
+          <div class="demo-col">
+            <span class="demo-tag">Banco <span class="demo-total">6 + ?</span></span>
+            <div class="demo-hand">
+              <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/6D.png" alt="6 di quadri" /></div>
+              <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/back.png" alt="Carta coperta" /></div>
+            </div>
+          </div>
+          <div class="demo-col">
+            <span class="demo-tag">Tu <span class="demo-total">15</span></span>
+            <div class="demo-hand">
+              <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/0S.png" alt="10 di picche" /></div>
+              <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/5H.png" alt="5 di cuori" /></div>
+            </div>
+          </div>
+        </div>
+        <h3>La distribuzione</h3>
+        <p>Ricevi due carte scoperte. Il banco ne ha una scoperta e una <mark class="hl">coperta</mark>, che si gira solo quando hai finito il tuo turno.</p>
+        <p>La puntata viene scalata dai crediti appena le carte sono distribuite.</p>
+      </section>
+
+      <section class="tut-step" hidden>
+        <div class="tut-visual">
+          <div class="demo-option">
+            <span class="demo-btn blue">Carta</span>
+            <span class="demo-tag">peschi un'altra carta</span>
+          </div>
+          <div class="demo-option">
+            <span class="demo-btn ghost delay-1">Stai</span>
+            <span class="demo-tag">ti fermi con il tuo totale</span>
+          </div>
+          <div class="demo-option">
+            <span class="demo-btn green delay-2">Raddoppia</span>
+            <span class="demo-tag">puntata doppia, una sola carta e ti fermi</span>
+          </div>
+        </div>
+        <h3>Le tue mosse</h3>
+        <p>Puoi chiedere <mark class="hl">Carta</mark> quante volte vuoi, finché non decidi di fermarti con <mark class="hl">Stai</mark>.</p>
+        <p><mark class="hl hl-green">Raddoppia</mark> è disponibile solo con le prime due carte e se hai crediti sufficienti per pagare una seconda puntata.</p>
+      </section>
+
+      <section class="tut-step" hidden>
+        <div class="tut-visual">
+          <div class="demo-col">
+            <span class="demo-tag">Tu <span class="demo-total bad">25</span></span>
+            <div class="demo-hand shake">
+              <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/KD.png" alt="Re di quadri" /></div>
+              <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/6C.png" alt="6 di fiori" /></div>
+              <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/9H.png" alt="9 di cuori" /></div>
+            </div>
+          </div>
+        </div>
+        <h3>Se superi 21</h3>
+        <p>Hai <mark class="hl hl-red">sballato</mark>: perdi subito la puntata, senza che il banco debba giocare.</p>
+        <p>Se arrivi esattamente a <mark class="hl">21</mark> ti fermi in automatico.</p>
+      </section>
+
+      <section class="tut-step" hidden>
+        <div class="tut-visual">
+          <div class="ladder">
+            <div class="ladder-row row-a"><span>Scopre la carta coperta</span><strong class="neutral">6 + 10 = 16</strong></div>
+            <div class="ladder-row row-b"><span>Sotto 17 pesca ancora</span><strong class="neutral">16 + 4 = 20</strong></div>
+            <div class="ladder-row row-c"><span>Da 17 in su si ferma</span><strong class="neutral">20</strong></div>
+          </div>
+        </div>
+        <h3>Il turno del banco</h3>
+        <p>Quando ti fermi tocca al banco: pesca finché ha <mark class="hl">meno di 17</mark>, poi si confrontano i totali e vince il più alto.</p>
+        <p>Se il banco supera 21, <mark class="hl hl-green">vinci tu</mark>.</p>
+      </section>
+
+      <section class="tut-step" hidden>
+        <div class="tut-visual">
+          <div class="ladder">
+            <div class="ladder-row row-a"><span>Vinci la mano</span><strong>+10</strong></div>
+            <div class="ladder-row row-b"><span>Black Jack: asso + 10 o figura</span><strong>+15</strong></div>
+            <div class="ladder-row row-c"><span>Pareggio</span><strong class="neutral">puntata restituita</strong></div>
+          </div>
+        </div>
+        <h3>Quanto vinci</h3>
+        <p>Esempio con puntata 10: una vittoria paga quanto la puntata, il <mark class="hl hl-green">Black Jack</mark> (21 con le prime due carte) paga una volta e mezza.</p>
+        <p>Se perdi, perdi la puntata. Sotto i <mark class="hl">5 crediti</mark> compare Ricomincia e riparti da 100.</p>
+      </section>
+
+    </div>
+
+    <div id="tut-dots" class="tut-dots"></div>
+
+    <div class="tut-nav">
+      <button type="button" id="tut-prev" class="secondary-btn">Indietro</button>
+      <button type="button" id="tut-next" class="tut-btn">Avanti</button>
+      <button type="button" id="tut-play" class="tut-btn tut-play" hidden>Inizia a giocare</button>
+    </div>
+  </dialog>
+
   <script src="blackJack.js"></script>
+  <script src="../tutorial.js"></script>
 </body>
 </html>

@@ -6,26 +6,26 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       title: "Red or Black",
       desc: "Meccanica del turno, moltiplicatore e incasso.",
-      url: "https://www.youtube.com/results?search_query=gioco+carte+rosso+o+nero+regole",
-      embed: ""
+      url: "https://youtu.be/cn5NquGpAwQ",
+      embed: "https://www.youtube.com/embed/cn5NquGpAwQ"
     },
     {
       title: "High-Low",
       desc: "Confronto tra carte e gestione della serie.",
-      url: "https://www.youtube.com/results?search_query=gioco+carte+high+low+regole",
-      embed: ""
+      url: "https://youtu.be/H2x75q1jafU",
+      embed: "https://www.youtube.com/embed/H2x75q1jafU"
     },
     {
       title: "Black Jack",
       desc: "Valore delle carte, punteggio 21 e gioco contro il banco.",
-      url: "https://www.youtube.com/results?search_query=come+giocare+a+blackjack+regole",
-      embed: ""
+      url: "https://youtu.be/eyoh-Ku9TCI",
+      embed: "https://www.youtube.com/embed/eyoh-Ku9TCI"
     },
     {
       title: "Crazy eight",
       desc: "Scarto per seme o valore e uso delle carte speciali.",
-      url: "https://www.youtube.com/results?search_query=come+giocare+a+crazy+eights+regole+carte",
-      embed: ""
+      url: "https://youtu.be/JMoPIH9tav0",
+      embed: "https://www.youtube.com/embed/JMoPIH9tav0"
     }
   ];
 

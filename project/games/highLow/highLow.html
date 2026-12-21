@@ -6,12 +6,16 @@
   <title>High-Low — Sala Carte Solitaria</title>
   <link rel="stylesheet" href="../../style.css" />
   <link rel="stylesheet" href="highLow.css" />
+  <link rel="stylesheet" href="../tutorial.css" />
 </head>
 <body>
   <main class="game-container">
     <div class="top-bar">
       <a href="../../index.html" class="back-link">← Torna al Menu</a>
-      <span id="deck-remaining" class="difficulty">Carte nel mazzo: --</span>
+      <div class="top-right">
+        <button type="button" id="btn-info" class="info-btn" aria-label="Come si gioca" title="Come si gioca">i</button>
+        <span id="deck-remaining" class="difficulty">Carte nel mazzo: --</span>
+      </div>
     </div>
 
     <p>Ricorda: l'asse è il valore più alto!</p>
@@ -47,8 +51,114 @@
     </section>
   </main>
 
+  <dialog id="tutorial" class="tutorial" aria-label="Come si gioca" data-seen-key="high_low_tutorial_seen">
+    <div class="tut-head">
+      <span id="tut-progress">Passo 1 di 5</span>
+      <button type="button" id="tut-close" class="tut-close" aria-label="Chiudi">✕</button>
+    </div>
+
+    <div class="tut-body">
+
+      <section class="tut-step">
+        <div class="tut-visual">
+          <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/8H.png" alt="8 di cuori" /></div>
+          <div class="demo-col">
+            <span class="demo-btn blue">▲ Più Alta</span>
+            <span class="demo-btn red delay-1">▼ Più Bassa</span>
+          </div>
+        </div>
+        <h3>Più alta o più bassa?</h3>
+        <p>Sul tavolo c'è una carta <mark class="hl">scoperta</mark>. Indovina se la <mark class="hl">prossima</mark> carta del mazzo sarà più alta o più bassa.</p>
+        <p>Dopo ogni risposta la carta pescata diventa quella da confrontare con la successiva.</p>
+      </section>
+
+      <section class="tut-step" hidden>
+        <div class="tut-visual">
+          <div class="demo-row">
+            <div class="demo-card small"><img src="https://deckofcardsapi.com/static/img/2C.png" alt="2 di fiori" /></div>
+            <span class="demo-sign">&lt;</span>
+            <div class="demo-card small"><img src="https://deckofcardsapi.com/static/img/0D.png" alt="10 di quadri" /></div>
+            <span class="demo-sign">&lt;</span>
+            <div class="demo-card small"><img src="https://deckofcardsapi.com/static/img/KS.png" alt="Re di picche" /></div>
+            <span class="demo-sign">&lt;</span>
+            <div class="demo-card small"><img src="https://deckofcardsapi.com/static/img/AH.png" alt="Asso di cuori" /></div>
+          </div>
+        </div>
+        <h3>L'ordine delle carte</h3>
+        <p>Conta solo il <mark class="hl">valore</mark>, non il seme. Il 2 è la carta più bassa; dopo il 10 vengono Fante, Regina e Re.</p>
+        <p>L'<mark class="hl hl-green">asso</mark> è la carta più alta di tutte.</p>
+      </section>
+
+      <section class="tut-step" hidden>
+        <div class="tut-visual">
+          <div class="ladder">
+            <div class="ladder-row row-a"><span>1ª risposta giusta</span><strong>serie 1 · +10</strong></div>
+            <div class="ladder-row row-b"><span>2ª giusta di fila</span><strong>serie 2 · +20</strong></div>
+            <div class="ladder-row row-c"><span>3ª giusta di fila</span><strong>serie 3 · +30</strong></div>
+          </div>
+        </div>
+        <h3>Serie e punteggio</h3>
+        <p>Ogni risposta giusta allunga la <mark class="hl">serie</mark> di 1 e ti dà <mark class="hl hl-green">serie × 10</mark> punti.</p>
+        <p>Più la serie è lunga, più vale ogni carta indovinata.</p>
+      </section>
+
+      <section class="tut-step" hidden>
+        <div class="tut-visual">
+          <div class="demo-lost">
+            <div class="demo-option">
+              <span class="demo-tag">Hai scelto Più Alta</span>
+              <div class="demo-row">
+                <div class="demo-card small"><img src="https://deckofcardsapi.com/static/img/9D.png" alt="9 di quadri" /></div>
+                <span class="demo-sign">→</span>
+                <div class="demo-card small shake"><img src="https://deckofcardsapi.com/static/img/3C.png" alt="3 di fiori" /></div>
+              </div>
+            </div>
+            <div class="demo-option">
+              <div class="lost-values">
+                <span class="lost-amount">3</span>
+                <span class="lost-zero">→ 0</span>
+              </div>
+              <span class="demo-tag">serie attuale</span>
+            </div>
+          </div>
+        </div>
+        <h3>Se sbagli</h3>
+        <p>La serie torna a <mark class="hl hl-red">0</mark>, ma il <mark class="hl">punteggio resta</mark>: la prossima risposta giusta riparte da +10.</p>
+        <p>Se esce una carta dello <mark class="hl">stesso valore</mark> non succede nulla: niente punti, ma la serie non si interrompe.</p>
+      </section>
+
+      <section class="tut-step" hidden>
+        <div class="tut-visual">
+          <div class="demo-flip">
+            <div class="demo-inner">
+              <div class="demo-face"><img src="https://deckofcardsapi.com/static/img/back.png" alt="Carta coperta" /></div>
+              <div class="demo-face demo-face-front"><img src="https://deckofcardsapi.com/static/img/QS.png" alt="Regina di picche" /></div>
+            </div>
+          </div>
+          <div class="demo-option">
+            <span class="demo-total">52 carte</span>
+            <span class="demo-tag">il contatore in alto a destra dice quante ne restano</span>
+          </div>
+        </div>
+        <h3>Fino all'ultima carta</h3>
+        <p>La partita dura <mark class="hl">tutto il mazzo</mark>: quando le carte finiscono vedi il punteggio finale e la serie migliore.</p>
+        <p>Serie record e punteggio record restano salvati nel browser. Con <mark class="hl">Nuovo gioco</mark> ricominci quando vuoi.</p>
+      </section>
+
+    </div>
+
+    <div id="tut-dots" class="tut-dots"></div>
+
+    <div class="tut-nav">
+      <button type="button" id="tut-prev" class="secondary-btn">Indietro</button>
+      <button type="button" id="tut-next" class="tut-btn">Avanti</button>
+      <button type="button" id="tut-play" class="tut-btn tut-play" hidden>Inizia a giocare</button>
+    </div>
+  </dialog>
+
   <script src="highLow.js">
    
   </script>
+  <script src="../tutorial.js"></script>
 </body>
 </html>
