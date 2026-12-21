@@ -6,6 +6,7 @@ const HISTORY_SIZE = 8;
 const FLIP_MS = 700;
 const PRACTICE_PAUSE_MS = 1500;
 
+// La puntata viene moltiplicata in serie: colore 1,95x, seme 3,90x.
 const MULTIPLIERS = { color: 1.95, suit: 3.9 };
 
 const SUIT_COLOR = { HEARTS: "RED", DIAMONDS: "RED", CLUBS: "BLACK", SPADES: "BLACK" };
@@ -38,6 +39,7 @@ let practice = false;
 let practiceDeck = [];
 let snapshot = null;
 
+// Cache dei nodi HTML usati da interfaccia, controlli e tavolo di gioco.
 const $ = (id) => document.getElementById(id);
 const boardEl = $("board");
 const deckRemainingEl = $("deck-remaining");
@@ -91,6 +93,7 @@ function preload(src) {
 }
 
 function saveCredits() {
+  // In modalità prova i crediti restano separati dal punteggio salvato nel browser.
   if (practice) {
     if (credits > bestCredits) bestCredits = credits;
     return;
@@ -187,6 +190,7 @@ function clampBet() {
 
 function buildPracticeDeck() {
   const deck = [];
+  // Genera internamente tutte le 52 carte quando la modalità prova non usa la rete.
   for (const suit of SUITS) {
     for (const value of VALUES) {
       const code = (VALUE_CODES[value] || value) + suit[0];
@@ -241,6 +245,7 @@ async function reshuffle() {
 }
 
 async function drawCard() {
+  // In rete rimescola quando necessario; in prova ricrea e mescola il mazzo locale.
   if (remaining === 0) {
     statusEl.textContent = "Mazzo finito: mescolo di nuovo...";
     await reshuffle();
@@ -282,6 +287,7 @@ async function makeGuess(type, value, sourceBtn) {
   const startedNow = !inSeries;
   const creditsBefore = credits;
   if (startedNow) {
+    // La prima previsione paga subito la puntata; continuare usa la vincita accumulata.
     credits -= bet;
     inSeries = true;
     multiplier = 1;
@@ -421,6 +427,7 @@ async function startPractice() {
   while (busy) await sleep(100);
   busy = true;
   if (!practice) {
+    // Conserva stato e record completi per ripristinarli quando si esce dalla modalità prova.
     snapshot = {
       credits, bet, multiplier, inSeries, deckId, remaining,
       history: [...history], bestCredits, bestMultiplier,

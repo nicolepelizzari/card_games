@@ -7,6 +7,7 @@ const DEAL_MS = 350;
 const DEALER_MS = 700;
 const DEALER_STANDS_ON = 17;
 
+// Il totale delle mani usa valori numerici; gli Assi vengono poi ridotti da 11 a 1.
 const CARD_VALUES = {
   "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9, "10": 10,
   "JACK": 10, "QUEEN": 10, "KING": 10, "ACE": 11
@@ -32,6 +33,7 @@ let phase = "bet";   // "bet" | "player" | "dealer" | "over"
 let standLocked = false; // dopo un errore di rete nel turno del banco si può solo ripremere "Stai"
 let busy = false;
 
+// Abbreviazioni per leggere gli elementi della pagina una sola volta.
 const $ = (id) => document.getElementById(id);
 const deckRemainingEl = $("deck-remaining");
 const statusEl = $("status-msg");
@@ -66,6 +68,7 @@ function handValue(hand) {
     total += CARD_VALUES[card.value];
     if (card.value === "ACE") aces++;
   }
+  // Trasforma gli Assi da 11 a 1 finché il totale supera 21.
   while (total > 21 && aces > 0) {
     total -= 10;
     aces--;
@@ -212,6 +215,7 @@ async function loadDeck() {
 }
 
 async function reshuffle() {
+  // Il gioco rimescola lo stesso mazzo quando le carte rimaste scendono sotto la soglia.
   const res = await fetch(`${API}/${deckId}/shuffle/`);
   if (!res.ok) throw new Error("Errore di rete");
   const data = await res.json();
@@ -219,6 +223,7 @@ async function reshuffle() {
 }
 
 async function draw(count) {
+  // La risposta contiene sia le carte pescate sia il numero aggiornato di carte rimaste.
   const res = await fetch(`${API}/${deckId}/draw/?count=${count}`);
   if (!res.ok) throw new Error("Errore di rete");
   const data = await res.json();
@@ -231,6 +236,7 @@ async function draw(count) {
 async function deal() {
   if (busy || phase === "player" || phase === "dealer" || credits < bet) return;
   busy = true;
+  // Sottraiamo la puntata all'inizio della mano e la restituiamo automaticamente se la pesca fallisce.
   handBet = bet;
   credits -= handBet;
   saveCredits();
@@ -352,6 +358,7 @@ async function stand() {
     await sleep(DEAL_MS);
     revealHole();
     await sleep(DEALER_MS);
+    // Il banco pesca fino a raggiungere almeno 17 punti.
     while (handValue(dealer).total < DEALER_STANDS_ON) {
       const [card] = await draw(1);
       dealer.push(card);
@@ -384,6 +391,7 @@ function settle() {
   let payout = 0;
   let result; // "win" | "lose" | "push"
 
+  // L'ordine dei controlli determina priorità di sballo, Black Jack e pareggio.
   if (p > 21) {
     result = "lose";
     statusEl.textContent = `💥 Hai sballato con ${p}! Hai perso ${handBet} crediti.`;

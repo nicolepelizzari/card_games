@@ -1,3 +1,4 @@
+// Valori delle carte in ordine crescente: l'Asso vale 14 e i semi vengono ignorati.
 const CARD_VALUES = {
   "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9, "10": 10,
   "JACK": 11, "QUEEN": 12, "KING": 13, "ACE": 14
@@ -12,6 +13,7 @@ let bestStreak = parseInt(localStorage.getItem("high_low_best_streak"), 10) || 0
 let bestScore = parseInt(localStorage.getItem("high_low_best_score"), 10) || 0;
 let scoreTimeout = null;
 
+// Riferimenti agli elementi della pagina utilizzati per mostrare carta, punteggi e controlli.
 const cardSlotEl = document.getElementById("card-slot");
 const statusMsgEl = document.getElementById("status-msg");
 const deckRemainingEl = document.getElementById("deck-remaining");
@@ -39,6 +41,7 @@ function showScoreIncrement(points) {
 }
 
 function updateBestRecords() {
+  // Le due serie di record vengono salvate separatamente nel browser.
   if (streak > bestStreak) {
     bestStreak = streak;
     localStorage.setItem("high_low_best_streak", bestStreak);
@@ -57,6 +60,7 @@ function updateBestRecords() {
 }
 
 async function initGame() {
+  // Una nuova partita usa un mazzo da 52 carte e pesca subito la carta iniziale.
   setLoadingState(true);
   statusMsgEl.textContent = "Mescolando il mazzo...";
   incrementScoreEl.style.display = "none";
@@ -86,6 +90,7 @@ async function initGame() {
 }
 
 async function makeGuess(guess) {
+  // Impedisce doppi clic finché la richiesta di pesca e il confronto non sono completati.
   setLoadingState(true);
   statusMsgEl.textContent = "Pescando la carta...";
 
@@ -106,6 +111,7 @@ async function makeGuess(guess) {
     renderCard(nextCard);
     updateDeckRemaining(data.remaining);
 
+    // Carte dello stesso valore: non vengono assegnati punti e la serie resta invariata.
     if (nextValue === curValue) {
       statusMsgEl.textContent = `Stesso valore (${nextCard.value})! La serie continua.`;
     } else if ((guess === "HIGH" && nextValue > curValue) || (guess === "LOW" && nextValue < curValue)) {

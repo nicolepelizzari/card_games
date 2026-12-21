@@ -7,6 +7,7 @@ const SUIT_LABELS = {
 
 const INITIAL_HAND_SIZE = 7;
 
+// Lo stato centrale contiene mazzo, scarti, mani e turno corrente di entrambe i giocatori.
 const state = {
   deckId: null,
   deck: [],
@@ -36,10 +37,12 @@ const btnRestart = document.getElementById("btn-restart");
 const suitBtns = document.querySelectorAll(".suit-btn");
 
 function getTopDiscard() {
+  // Ultimo elemento dell'array degli scarti: corrisponde alla carta attualmente in cima.
   return state.discardPile[state.discardPile.length - 1] || null;
 }
 
 function shuffleArray(items) {
+  // Copia l'array originale e mescola i suoi elementi con l'algoritmo Fisher-Yates.
   const arr = [...items];
   for (let i = arr.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -49,6 +52,7 @@ function shuffleArray(items) {
 }
 
 async function fetchShuffledDeck(count = 52) {
+  // La prima chiamata crea il mazzo remoto, la seconda ne pesca la quantità iniziale.
   const newDeckRes = await fetch("https://deckofcardsapi.com/api/deck/new/shuffle/?deck_count=1");
   if (!newDeckRes.ok) throw new Error("Errore nella creazione del mazzo");
   const newDeckData = await newDeckRes.json();
@@ -64,20 +68,26 @@ async function fetchShuffledDeck(count = 52) {
 }
 
 function isCardPlayable(card) {
+  // Le mosse sono bloccate durante la fine partita, la scelta del seme o il turno del bot.
   if (state.isGameOver || state.awaitingSuitChoice) return false;
+  // Un 8 è una carta jolly: può essere giocato indipendentemente dalla carta in cima.
   if (card.value === "8") return true;
 
   const top = getTopDiscard();
   if (!top) return true;
 
+  // activeSuit conserva il seme scelto con un 8 e ha priorità sul seme originale della carta.
   const targetSuit = state.activeSuit || top.suit;
   return card.suit === targetSuit || card.value === top.value;
 }
 
 function ensureDeckHasCards() {
+  // Usa direttamente le carte locali finché ne restano nel mazzo.
   if (state.deck.length > 0) return true;
+  // Se negli scarti resta solo la carta superiore, non esistono carte da rimescolare.
   if (state.discardPile.length <= 1) return false;
 
+  // Quando il mazzo finisce si ricrea dalle carte degli scarti, lasciando solo la carta superiore.
   const topCard = state.discardPile.pop();
   state.deck = shuffleArray(state.discardPile);
   state.discardPile = [topCard];
@@ -85,6 +95,7 @@ function ensureDeckHasCards() {
 }
 
 function drawCards(count) {
+  // Pesca dal mazzo locale rimescolato dagli scarti quando necessario.
   const drawn = [];
   for (let i = 0; i < count; i++) {
     if (!ensureDeckHasCards()) break;
@@ -94,6 +105,7 @@ function drawCards(count) {
 }
 
 function checkWinner() {
+  // Vincitore umano: nessuna carta nella mano del giocatore.
   if (state.playerHand.length === 0) {
     state.isGameOver = true;
     statusMsgEl.textContent = "🎉 Hai vinto! Hai finito tutte le carte!";
@@ -114,6 +126,7 @@ function checkWinner() {
 function applyCardEffect(card, actor) {
   const opponent = actor === "player" ? "bot" : "player";
 
+  // Il 2 fa pescare due carte all'avversario.
   if (card.value === "2") {
     const penaltyCards = drawCards(2);
     if (opponent === "player") {
@@ -124,6 +137,7 @@ function applyCardEffect(card, actor) {
     return ` (+2 carte pescate da ${opponent === "player" ? "te" : "il Bot"}!)`;
   }
 
+  // Il Fante cambia il turno e salta il giocatore avversario.
   if (card.value === "JACK") {
     state.currentTurn = actor;
     return ` (Turno di ${opponent === "player" ? "te" : "il Bot"} saltato!)`;
@@ -133,6 +147,7 @@ function applyCardEffect(card, actor) {
 }
 
 function playCard(card, actor) {
+  // Individua la carta nell'hand corretta usando il suo codice univoco.
   const hand = actor === "player" ? state.playerHand : state.botHand;
   const opponent = actor === "player" ? "bot" : "player";
   const idx = hand.findIndex((c) => c.code === card.code);
@@ -140,12 +155,14 @@ function playCard(card, actor) {
 
   const [played] = hand.splice(idx, 1);
   state.discardPile.push(played);
+  // L'8 imposta temporaneamente il seme attivo; per ora mantiene il seme della carta giocata.
   state.activeSuit = played.suit;
   state.hasDrawnThisTurn = false;
 
   if (checkWinner()) return;
 
   if (played.value === "8" && actor === "player") {
+    // Il giocatore umano deve scegliere esplicitamente il nuovo seme dopo aver giocato un 8.
     state.awaitingSuitChoice = true;
     state.pendingEightCard = played;
     statusMsgEl.textContent = "Hai calato un 8! Scegli il seme attivo.";
@@ -154,6 +171,7 @@ function playCard(card, actor) {
   }
 
   if (played.value === "8" && actor === "bot") {
+    // Il bot calcola da solo il seme che gli dà il maggior numero di carte compatibili.
     const chosenSuit = chooseBestBotSuit(state.botHand);
     state.activeSuit = chosenSuit;
     const extraMsg = applyCardEffect(played, "bot");
@@ -167,6 +185,7 @@ function playCard(card, actor) {
   }
 
   const extraMsg = applyCardEffect(played, actor);
+  // Tutte le carte, tranne il Fante, passano il turno all'avversario.
   if (played.value !== "JACK") {
     state.currentTurn = opponent;
   }
@@ -178,6 +197,7 @@ function playCard(card, actor) {
 }
 
 function chooseBestBotSuit(botHand) {
+  // Il bot sceglie il seme più frequente nelle carte rimanenti.
   const counts = { HEARTS: 0, DIAMONDS: 0, CLUBS: 0, SPADES: 0 };
   for (const c of botHand) {
     if (c.value !== "8" && counts[c.suit] !== undefined) {
@@ -188,6 +208,7 @@ function chooseBestBotSuit(botHand) {
 }
 
 function handlePlayerCardClick(card) {
+  // Blocca il clic se non è il turno umano o se sta già scegliendo il seme.
   if (state.currentTurn !== "player" || state.isGameOver || state.awaitingSuitChoice) return;
   if (!isCardPlayable(card)) {
     statusMsgEl.textContent = "Non puoi giocare questa carta ora.";
@@ -197,6 +218,7 @@ function handlePlayerCardClick(card) {
 }
 
 function handlePlayerDraw() {
+  // Il giocatore può pescare una sola volta per turno.
   if (state.currentTurn !== "player" || state.isGameOver || state.awaitingSuitChoice) return;
   if (state.hasDrawnThisTurn) {
     statusMsgEl.textContent = "Hai già pescato in questo turno: gioca una carta valida o passa.";
@@ -214,6 +236,7 @@ function handlePlayerDraw() {
   state.playerHand.push(drawn);
   state.hasDrawnThisTurn = true;
 
+  // Anche la carta appena pescata può essere giocata subito se è compatibile.
   if (isCardPlayable(drawn)) {
     statusMsgEl.textContent = `Hai pescato ${drawn.value} di ${SUIT_LABELS[drawn.suit]}: puoi giocarla o passare.`;
   } else {
@@ -223,6 +246,7 @@ function handlePlayerDraw() {
 }
 
 function handlePlayerPass() {
+  // Passare è consentito solo dopo che il giocatore ha già pescato una carta.
   if (state.currentTurn !== "player" || state.isGameOver || !state.hasDrawnThisTurn) return;
   state.hasDrawnThisTurn = false;
   state.currentTurn = "bot";
@@ -236,6 +260,7 @@ function handleSuitChoice(suit) {
   const eightCard = state.pendingEightCard;
   state.awaitingSuitChoice = false;
   state.pendingEightCard = null;
+  // Il seme scelto diventa la nuova condizione di giocabilità fino alla prossima carta speciale.
   state.activeSuit = suit;
 
   const extraMsg = applyCardEffect(eightCard || { value: "8" }, "player");
@@ -247,8 +272,10 @@ function handleSuitChoice(suit) {
 function runBotTurn() {
   if (state.isGameOver || state.currentTurn !== "bot") return;
 
+  // Il bot gioca una carta valida, altrimenti pesca una volta e passa il turno.
   const playableCards = state.botHand.filter(isCardPlayable);
   if (playableCards.length > 0) {
+    // Preferisce una carta normale anziché consumare subito un 8.
     const nonEight = playableCards.find((c) => c.value !== "8");
     const chosen = nonEight || playableCards[0];
     playCard(chosen, "bot");
@@ -258,6 +285,7 @@ function runBotTurn() {
   const [drawn] = drawCards(1);
   if (drawn) {
     state.botHand.push(drawn);
+    // Dopo la pesca il bot gioca la carta appena ottenuta solo se è compatibile.
     if (isCardPlayable(drawn)) {
       playCard(drawn, "bot");
       return;
@@ -270,12 +298,14 @@ function runBotTurn() {
 }
 
 function scheduleBotTurnIfNeeded() {
+  // Ritarda l'azione del bot di 750 ms per rendere leggibile l'avanzamento del turno.
   if (!state.isGameOver && state.currentTurn === "bot") {
     setTimeout(runBotTurn, 750);
   }
 }
 
 function render() {
+  // Aggiorna i contatori ricavandoli direttamente dallo stato condiviso.
   deckRemainingEl.textContent = `Mazzo: ${state.deck.length}`;
   botCardCountEl.textContent = `${state.botHand.length} ${state.botHand.length === 1 ? "carta" : "carte"}`;
   playerCardCountEl.textContent = `${state.playerHand.length} ${state.playerHand.length === 1 ? "carta" : "carte"}`;
@@ -284,12 +314,14 @@ function render() {
 
   const top = getTopDiscard();
   if (top) {
+    // Mostra la carta reale in cima agli scarti e ne usa il testo come descrizione accessibile.
     discardSlotEl.innerHTML = `<img src="${top.image}" alt="${top.value} of ${top.suit}" />`;
   } else {
     discardSlotEl.innerHTML = `<span class="muted">Vuoto</span>`;
   }
 
   botHandEl.innerHTML = "";
+  // Le carte del bot restano coperte: il DOM contiene solo il retro, una volta per carta.
   for (let i = 0; i < state.botHand.length; i++) {
     const back = document.createElement("div");
     back.className = "bot-card-back";
@@ -301,6 +333,7 @@ function render() {
   const isPlayerTurn = state.currentTurn === "player" && !state.isGameOver && !state.awaitingSuitChoice;
 
   state.playerHand.forEach((card) => {
+    // Crea un pulsante per ogni carta così le sue classi e il gestore clic sono coerenti.
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "card-btn";
@@ -315,6 +348,7 @@ function render() {
 
   suitPickerEl.hidden = !state.awaitingSuitChoice;
 
+  // Pesca è disponibile solo al turno umano, senza pesca precedente e con almeno una fonte di carte.
   const canDraw =
     isPlayerTurn &&
     !state.hasDrawnThisTurn &&
@@ -325,6 +359,7 @@ function render() {
 }
 
 async function initGame() {
+  // Resetta solo lo stato della partita senza richiedere il ricaricamento della pagina.
   state.isGameOver = false;
   state.awaitingSuitChoice = false;
   state.pendingEightCard = null;
@@ -338,10 +373,11 @@ async function initGame() {
   try {
     const { deckId, cards } = await fetchShuffledDeck(52);
     state.deckId = deckId;
+    // splice divide una mano dall'array creato dalla rete, senza modificare l'ordine delle altre carte.
     state.playerHand = cards.splice(0, INITIAL_HAND_SIZE);
     state.botHand = cards.splice(0, INITIAL_HAND_SIZE);
 
-    // Evita di far partire gli scarti direttamente con un 8 per non complicare l'apertura
+    // La prima carta degli scarti non può essere un 8: evita una scelta seme alla prima apertura.
     let firstDiscardIndex = cards.findIndex((c) => c.value !== "8");
     if (firstDiscardIndex === -1) firstDiscardIndex = 0;
     const [firstDiscard] = cards.splice(firstDiscardIndex, 1);
