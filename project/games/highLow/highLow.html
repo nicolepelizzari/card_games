@@ -1,15 +1,20 @@
+<!-- Dichiara la pagina HTML5 del gioco High-Low in lingua italiana. -->
 <!DOCTYPE html>
 <html lang="it">
 <head>
+  <!-- Imposta codifica, viewport e titolo del gioco. -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>High-Low — Sala Carte Solitaria</title>
+  <!-- Collega fogli di stile comuni, del gioco e del tutorial. -->
   <link rel="stylesheet" href="../../style.css" />
   <link rel="stylesheet" href="highLow.css" />
   <link rel="stylesheet" href="../tutorial.css" />
 </head>
 <body>
+  <!-- Contenitore centrale della partita. -->
   <main class="game-container">
+    <!-- Barra superiore con menu, tutorial e contatore delle carte. -->
     <div class="top-bar">
       <a href="../../index.html" class="back-link">← Torna al Menu</a>
       <div class="top-right">
@@ -18,28 +23,35 @@
       </div>
     </div>
 
+    <!-- Promemoria sui valori delle carte. -->
     <p>Ricorda: l'asse è il valore più alto!</p>
     <br>
     <br>
 
+    <!-- Tavolo del gioco con record, carta attiva, comandi e punteggio. -->
     <section class="board">
+      <!-- Mostra i migliori record della serie e del punteggio. -->
         <div class="stats-panel">
         <div>Serie record: <strong id="best-streak">0</strong></div>
         <div>Punteggio record: <strong id="best-score">0</strong></div>
       </div>
       <h2>High-Low</h2>
 
+      <!-- Mostra la carta corrente da confrontare con quella successiva. -->
       <div class="card-slot" id="card-slot">
         <span style="color: var(--text-muted)">Caricamento...</span>
       </div>
 
+      <!-- Comunica l'esito dell'ultima previsione o lo stato del mazzo. -->
       <div id="status-msg">Inizializzazione del mazzo in corso...</div>
 
+      <!-- Pulsanti con cui scegliere una carta più alta o più bassa. -->
       <div class="action-btns">
         <button id="btn-low" class="btn btn-low" disabled>▼ Più Bassa</button>
         <button id="btn-high" class="btn btn-high" disabled>▲ Più Alta</button>
       </div>
 
+      <!-- Dati correnti di serie, punteggio e incremento ottenuto. -->
       <div class="stats-panel">
         <div>Serie attuale: <strong id="current-streak">0</strong></div>
         <div>Punteggio: <strong id="current-score">0</strong></div>
@@ -47,18 +59,22 @@
       </div>
      
 
+      <!-- Permette di iniziare una nuova partita in qualsiasi momento. -->
       <button id="btn-restart" class="secondary-btn btn-reset" >Nuovo gioco</button>
     </section>
   </main>
 
+  <!-- Tutorial illustrato delle regole, dei punteggi e della fine del mazzo. -->
   <dialog id="tutorial" class="tutorial" aria-label="Come si gioca" data-seen-key="high_low_tutorial_seen">
     <div class="tut-head">
       <span id="tut-progress">Passo 1 di 5</span>
       <button type="button" id="tut-close" class="tut-close" aria-label="Chiudi">✕</button>
     </div>
 
+    <!-- Corpo della guida con i singoli passaggi. -->
     <div class="tut-body">
 
+      <!-- Passo 1: scelta tra carta più alta e carta più bassa. -->
       <section class="tut-step">
         <div class="tut-visual">
           <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/8H.png" alt="8 di cuori" /></div>
@@ -72,6 +88,7 @@
         <p>Dopo ogni risposta la carta pescata diventa quella da confrontare con la successiva.</p>
       </section>
 
+      <!-- Passo 2: ordine dei valori delle carte. -->
       <section class="tut-step" hidden>
         <div class="tut-visual">
           <div class="demo-row">
@@ -89,6 +106,7 @@
         <p>L'<mark class="hl hl-green">asso</mark> è la carta più alta di tutte.</p>
       </section>
 
+      <!-- Passo 3: crescita della serie e del punteggio. -->
       <section class="tut-step" hidden>
         <div class="tut-visual">
           <div class="ladder">
@@ -102,6 +120,7 @@
         <p>Più la serie è lunga, più vale ogni carta indovinata.</p>
       </section>
 
+      <!-- Passo 4: conseguenze di una risposta errata o pari. -->
       <section class="tut-step" hidden>
         <div class="tut-visual">
           <div class="demo-lost">
@@ -127,6 +146,7 @@
         <p>Se esce una carta dello <mark class="hl">stesso valore</mark> non succede nulla: niente punti, ma la serie non si interrompe.</p>
       </section>
 
+      <!-- Passo 5: durata della partita e salvataggio dei record. -->
       <section class="tut-step" hidden>
         <div class="tut-visual">
           <div class="demo-flip">
@@ -147,6 +167,7 @@
 
     </div>
 
+    <!-- Indicatori di posizione dentro il tutorial. -->
     <div id="tut-dots" class="tut-dots"></div>
 
     <div class="tut-nav">
@@ -156,9 +177,8 @@
     </div>
   </dialog>
 
-  <script src="highLow.js">
-   
-  </script>
+  <!-- Script che gestisce il gioco e la guida interattiva. -->
+  <script src="highLow.js"></script>
   <script src="../tutorial.js"></script>
 </body>
 </html>

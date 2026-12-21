@@ -1,13 +1,17 @@
+<!-- Dichiara HTML5 e imposta l'italiano come lingua della pagina statistiche. -->
 <!DOCTYPE html>
 <html lang="it">
 <head>
+  <!-- Configura codifica dei caratteri, viewport e metadati della scheda. -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Statistiche — DeckOfSolitaire</title>
+  <!-- Include gli stili comuni e specifici del riepilogo statistiche. -->
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="statistics.css" />
 </head>
 <body>
+  <!-- Barra superiore con il controllo del menu laterale. -->
   <header class="top-bar">
     <button
       type="button"
@@ -20,8 +24,10 @@
     </button>
   </header>
 
+  <!-- Sfondo scuro associato al pannello di navigazione mobile. -->
   <div id="menu-backdrop" class="menu-backdrop" hidden></div>
 
+  <!-- Menu laterale condiviso dal resto dell'applicazione. -->
   <aside id="side-menu" class="side-menu" aria-label="Menu principale">
     <div class="side-menu-header">
       <h2>Menu</h2>
@@ -38,12 +44,14 @@
     </nav>
   </aside>
 
+  <!-- Contenuto principale con intestazione e griglia dei dati statistici. -->
   <main class="menu-container">
     <header class="menu-header">
       <h1>Statistiche</h1>
       <p>Record e dati salvati in locale per ciascun gioco</p>
     </header>
 
+    <!-- Griglia contenente una scheda statistica per ogni gioco. -->
     <section class="games-grid" aria-label="Statistiche per gioco">
       <!-- 1. RED OR BLACK -->
       <section class="game-card" aria-labelledby="title-red-black">
@@ -146,11 +154,13 @@
       </section>
     </section>
 
+    <!-- Pulsante che azzera tutti i dati statistici salvati. -->
     <div class="menu-footer">
       <button type="button" id="reset-stats" class="secondary-btn">Azzera statistiche</button>
     </div>
   </main>
 
+  <!-- Script: aggiorna i valori statistici e gestisce il relativo menu. -->
   <script src="statistics.js" defer></script>
   <script src="../menu.js" defer></script>
 </body>

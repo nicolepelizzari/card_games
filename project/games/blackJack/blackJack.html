@@ -1,16 +1,21 @@
+<!-- Dichiara la pagina HTML5 della partita Black Jack in lingua italiana. -->
 <!DOCTYPE html>
 <html lang="it">
 <head>
+  <!-- Definisce codifica, visualizzazione mobile e titolo della partita. -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Black Jack — Sala Carte Solitaria</title>
+  <!-- Collega gli stili comuni, quelli del gioco e quelli del tutorial. -->
   <link rel="stylesheet" href="../../style.css" />
   <link rel="stylesheet" href="blackJack.css" />
   <link rel="stylesheet" href="../tutorial.css" />
 </head>
 <body>
+  <!-- Contenitore principale della partita. -->
   <main class="game-container">
 
+    <!-- Barra superiore con ritorno al menu, apertura del tutorial e carte rimaste. -->
     <div class="top-bar">
       <a href="../../index.html" class="back-link">← Torna al Menu</a>
       <div class="top-right">
@@ -19,19 +24,23 @@
       </div>
     </div>
 
+    <!-- Sintesi delle regole fondamentali e dei valori delle carte. -->
     <p class="rule-hint">
       Avvicinati a 21 senza superarlo e batti il banco. Il banco pesca fino a 17.
       Il Black Jack paga 3:2, le figure valgono 10 e l'asso 1 oppure 11.
     </p>
 
+    <!-- Tavolo principale contenente mano del banco, mano del giocatore e comandi. -->
     <section id="board" class="board">
       <h2>Black Jack</h2>
 
+      <!-- Mostra i record locali di crediti e serie vincente. -->
       <div class="stats-panel">
         <div>Crediti record: <strong id="best-credits">100</strong></div>
         <div>Serie vincente record: <strong id="best-streak">0</strong></div>
       </div>
 
+      <!-- Area dedicata alle carte scoperte e al totale del banco. -->
       <div class="hand-area" id="dealer-area">
         <div class="hand-label">Banco <span id="dealer-total" class="total">--</span></div>
         <div id="dealer-hand" class="hand" aria-label="Carte del banco">
@@ -40,8 +49,10 @@
         </div>
       </div>
 
+      <!-- Messaggio di stato accessibile, aggiornato durante ogni fase della partita. -->
       <div id="status-msg" role="status" aria-live="polite">Preparazione del mazzo...</div>
 
+      <!-- Area dedicata alle carte del giocatore e al relativo totale. -->
       <div class="hand-area" id="player-area">
         <div id="player-hand" class="hand" aria-label="Le tue carte">
           <div class="card-placeholder"></div>
@@ -50,6 +61,7 @@
         <div class="hand-label">Tu <span id="player-total" class="total">--</span></div>
       </div>
 
+      <!-- Controlli iniziali per scegliere la puntata e distribuire le carte. -->
       <div id="bet-controls" class="bet-controls">
         <div class="bet-row">
           <span class="bet-label">Puntata</span>
@@ -63,30 +75,36 @@
         <button id="btn-deal" class="btn btn-deal" disabled>Distribuisci</button>
       </div>
 
+      <!-- Azioni disponibili dopo la distribuzione: carta, stai o raddoppia. -->
       <div id="action-btns" class="action-btns" hidden>
         <button id="btn-hit" class="btn btn-hit" disabled>Carta</button>
         <button id="btn-stand" class="btn btn-stand" disabled>Stai</button>
         <button id="btn-double" class="btn btn-double" disabled>Raddoppia</button>
       </div>
 
+      <!-- Dati della partita attuale: crediti, puntata e serie vincente. -->
       <div class="stats-panel">
         <div>Crediti: <strong id="credits">100</strong></div>
         <div>Puntata: <strong id="bet-display">10</strong></div>
         <div>Serie vincente: <strong id="streak">0</strong></div>
       </div>
 
+      <!-- Pulsante mostrato quando i crediti non consentono di continuare. -->
       <button id="btn-restart" class="secondary-btn btn-reset" style="display: none;">Ricomincia</button>
     </section>
   </main>
 
+  <!-- Finestra modale che illustra passo passo le regole del Black Jack. -->
   <dialog id="tutorial" class="tutorial" aria-label="Come si gioca" data-seen-key="black_jack_tutorial_seen">
     <div class="tut-head">
       <span id="tut-progress">Passo 1 di 7</span>
       <button type="button" id="tut-close" class="tut-close" aria-label="Chiudi">✕</button>
     </div>
 
+    <!-- Corpo scorrevole della guida, composto da passaggi mostrati uno alla volta. -->
     <div class="tut-body">
 
+      <!-- Passo 1: obiettivo della partita e puntata iniziale. -->
       <section class="tut-step">
         <div class="tut-visual">
           <div class="demo-col">
@@ -109,6 +127,7 @@
         <p>Parti con <mark class="hl">100 crediti</mark>: scegli una puntata da 5, 10, 25 o 50 e premi Distribuisci.</p>
       </section>
 
+      <!-- Passo 2: valori assegnati alle carte. -->
       <section class="tut-step" hidden>
         <div class="tut-visual">
           <div class="demo-option">
@@ -129,6 +148,7 @@
         <p>Il totale di ogni mano è già calcolato e lo vedi accanto alle carte.</p>
       </section>
 
+      <!-- Passo 3: distribuzione delle carte e carta coperta del banco. -->
       <section class="tut-step" hidden>
         <div class="tut-visual">
           <div class="demo-col">
@@ -151,6 +171,7 @@
         <p>La puntata viene scalata dai crediti appena le carte sono distribuite.</p>
       </section>
 
+      <!-- Passo 4: azioni disponibili al turno del giocatore. -->
       <section class="tut-step" hidden>
         <div class="tut-visual">
           <div class="demo-option">
@@ -171,6 +192,7 @@
         <p><mark class="hl hl-green">Raddoppia</mark> è disponibile solo con le prime due carte e se hai crediti sufficienti per pagare una seconda puntata.</p>
       </section>
 
+      <!-- Passo 5: sballamento e arresto automatico al 21. -->
       <section class="tut-step" hidden>
         <div class="tut-visual">
           <div class="demo-col">
@@ -187,6 +209,7 @@
         <p>Se arrivi esattamente a <mark class="hl">21</mark> ti fermi in automatico.</p>
       </section>
 
+      <!-- Passo 6: pesca e arresto del banco. -->
       <section class="tut-step" hidden>
         <div class="tut-visual">
           <div class="ladder">
@@ -200,6 +223,7 @@
         <p>Se il banco supera 21, <mark class="hl hl-green">vinci tu</mark>.</p>
       </section>
 
+      <!-- Passo 7: pagamenti, pareggi e ricomincio. -->
       <section class="tut-step" hidden>
         <div class="tut-visual">
           <div class="ladder">
@@ -215,8 +239,10 @@
 
     </div>
 
+    <!-- Indicatori dei passaggi correnti e disponibili nel tutorial. -->
     <div id="tut-dots" class="tut-dots"></div>
 
+    <!-- Navigazione avanti, indietro e avvio della partita. -->
     <div class="tut-nav">
       <button type="button" id="tut-prev" class="secondary-btn">Indietro</button>
       <button type="button" id="tut-next" class="tut-btn">Avanti</button>
@@ -224,6 +250,7 @@
     </div>
   </dialog>
 
+  <!-- Script della logica di gioco e del controllo della guida. -->
   <script src="blackJack.js"></script>
   <script src="../tutorial.js"></script>
 </body>

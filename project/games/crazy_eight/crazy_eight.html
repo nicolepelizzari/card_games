@@ -1,15 +1,20 @@
+<!-- Dichiara la pagina HTML5 della partita Crazy Eights in italiano. -->
 <!DOCTYPE html>
 <html lang="it">
 <head>
+  <!-- Imposta codifica, viewport e titolo della pagina. -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Crazy Eights (Otto Matto) — Sala Carte Solitaria</title>
+  <!-- Collega gli stili comuni, specifici del gioco e del tutorial. -->
   <link rel="stylesheet" href="../../style.css" />
   <link rel="stylesheet" href="crazy_eight.css" />
   <link rel="stylesheet" href="../tutorial.css" />
 </head>
 <body>
+  <!-- Contenitore principale dell'interfaccia di gioco. -->
   <main class="game-container">
+    <!-- Barra superiore con il ritorno alla home e i comandi di aiuto. -->
     <header class="top-bar">
       <a href="../../index.html" class="back-link">← Torna al Menu</a>
       <div class="top-right">
@@ -18,7 +23,9 @@
       </div>
     </header>
 
+    <!-- Tavolo principale con mano del bot, mazzo, scarti e mano del giocatore. -->
     <section class="board">
+      <!-- Informazioni e carte coperte dell'avversario controllato dal bot. -->
       <div class="opponent-area">
         <div class="area-header">
           <span>Avversario (Bot)</span>
@@ -27,6 +34,7 @@
         <div id="bot-hand" class="hand bot-hand" aria-label="Carte dell'avversario"></div>
       </div>
 
+      <!-- Centro del tavolo: mazzo da cui pescare e pila degli scarti. -->
       <div class="table-center">
         <div class="pile-box">
           <span class="pile-label">Pesca</span>
@@ -42,16 +50,19 @@
           </div>
         </div>
 
+        <!-- Indica il seme imposto dopo la giocata di un 8. -->
         <div class="suit-indicator" aria-live="polite">
           <span class="pile-label">Seme attivo</span>
           <strong id="active-suit">--</strong>
         </div>
       </div>
 
+      <!-- Messaggio accessibile con turno, errori e esito della partita. -->
       <div id="status-msg" class="status-msg" aria-live="polite">
         Inizializzazione della partita...
       </div>
 
+      <!-- Quattro pulsanti mostrati dopo aver giocato un 8 per scegliere il seme. -->
       <div id="suit-picker" class="suit-picker" hidden>
         <p>Hai giocato un 8! Scegli il seme attivo:</p>
         <div class="suit-btns">
@@ -62,6 +73,7 @@
         </div>
       </div>
 
+      <!-- Mano reale del giocatore con le carte cliccabili. -->
       <div class="player-area">
         <div class="area-header">
           <span>La tua mano</span>
@@ -70,6 +82,7 @@
         <div id="player-hand" class="hand player-hand" aria-label="Le tue carte"></div>
       </div>
 
+      <!-- Comandi per passare il turno o iniziare una nuova partita. -->
       <div class="controls">
         <button id="btn-pass" class="secondary-btn" type="button" disabled>Passa turno</button>
         <button id="btn-restart" class="secondary-btn" type="button" hidden>Nuova partita</button>
@@ -77,14 +90,17 @@
     </section>
   </main>
 
+  <!-- Finestra modale con le regole illustrate di Crazy Eights. -->
   <dialog id="tutorial" class="tutorial" aria-label="Come si gioca" data-seen-key="crazy_eight_tutorial_seen">
     <div class="tut-head">
       <span id="tut-progress">Passo 1 di 6</span>
       <button type="button" id="tut-close" class="tut-close" aria-label="Chiudi">✕</button>
     </div>
 
+    <!-- Corpo della guida con sei passaggi distinti. -->
     <div class="tut-body">
 
+      <!-- Passo 1: distribuzione delle carte e obiettivo di restare senza carte. -->
       <section class="tut-step">
         <div class="tut-visual">
           <div class="demo-col">
@@ -113,6 +129,7 @@
         <p>A turno si cala una carta sulla pila degli scarti. Inizi sempre tu.</p>
       </section>
 
+      <!-- Passo 2: compatibilità per seme o valore. -->
       <section class="tut-step" hidden>
         <div class="tut-visual">
           <div class="demo-option">
@@ -139,6 +156,7 @@
         <p>Nella tua mano le carte giocabili hanno il <mark class="hl">bordo azzurro</mark>: clicca su una per giocarla.</p>
       </section>
 
+      <!-- Passo 3: effetto speciale e scelta del seme dell'8. -->
       <section class="tut-step" hidden>
         <div class="tut-visual">
           <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/8D.png" alt="8 di quadri" /></div>
@@ -154,6 +172,7 @@
         <p>La carta successiva dovrà essere di quel seme, oppure un altro 8. Il riquadro «Seme attivo» ti ricorda quale seme vale in quel momento.</p>
       </section>
 
+      <!-- Passo 4: carte speciali 2 e Fante. -->
       <section class="tut-step" hidden>
         <div class="tut-visual">
           <div class="demo-option">
@@ -170,6 +189,7 @@
         <p>Attenzione: valgono <mark class="hl hl-red">anche contro di te</mark> quando le gioca il Bot.</p>
       </section>
 
+      <!-- Passo 5: pesca dal mazzo e passaggio del turno. -->
       <section class="tut-step" hidden>
         <div class="tut-visual">
           <div class="demo-option">
@@ -187,6 +207,7 @@
         <p>Altrimenti premi <mark class="hl">Passa turno</mark>: si attiva solo dopo aver pescato.</p>
       </section>
 
+      <!-- Passo 6: condizione di vittoria e rimescolamento degli scarti. -->
       <section class="tut-step" hidden>
         <div class="tut-visual">
           <div class="demo-col">
@@ -206,6 +227,7 @@
 
     </div>
 
+    <!-- Indicatori di avanzamento del tutorial. -->
     <div id="tut-dots" class="tut-dots"></div>
 
     <div class="tut-nav">
@@ -215,6 +237,7 @@
     </div>
   </dialog>
 
+  <!-- Script della partita e script comune della navigazione del tutorial. -->
   <script src="crazy_eight.js"></script>
   <script src="../tutorial.js"></script>
 </body>

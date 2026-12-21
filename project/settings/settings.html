@@ -1,27 +1,35 @@
+<!-- Dichiara HTML5 e configura la pagina delle impostazioni in italiano. -->
 <!DOCTYPE html>
 <html lang="it">
 <head>
+  <!-- Imposta codifica, responsive design e titolo della pagina. -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Impostazioni — DeckOfSolitaire</title>
+  <!-- Collega gli stili generali e quelli specifici delle impostazioni. -->
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="settings.css" />
+  <!-- Carica al termine del parsing gli script delle impostazioni e del menu laterale. -->
   <script src="settings.js" defer></script>
   <script src="../menu.js" defer></script>
 </head>
 <body>
+  <!-- Barra superiore con il pulsante per aprire il menu laterale. -->
   <header class="top-bar">
     <button type="button" id="menu-toggle" class="menu-btn" aria-controls="side-menu" aria-expanded="false">
       ☰ Menu
     </button>
   </header>
 
+  <!-- Sfondo del menu laterale, mostrato solo quando il menu è aperto. -->
   <div id="menu-backdrop" class="menu-backdrop" hidden></div>
+  <!-- Pannello laterale con la navigazione generale. -->
   <aside id="side-menu" class="side-menu" aria-label="Menu principale">
     <div class="side-menu-header">
       <h2>Menu</h2>
       <button type="button" id="menu-close" class="menu-btn" aria-label="Chiudi menu">✕</button>
     </div>
+    <!-- Collegamenti alle altre sezioni dell'applicazione. -->
     <nav class="side-nav">
       <a href="../index.html">Giochi</a>
       <a href="../statistics/statistics.html">Statistiche</a>
@@ -30,12 +38,14 @@
     </nav>
   </aside>
 
+  <!-- Pagina principale contenente le preferenze modificabili dall'utente. -->
   <main class="settings-page">
     <header class="settings-header">
       <h1>Impostazioni</h1>
       <p>Preferenze salvate nel browser</p>
     </header>
 
+    <!-- Elenco delle opzioni disponibili, ognuna controllata da JavaScript. -->
     <section class="settings-panel">
       <label class="setting-option" for="opt-show-records">
         <span>
@@ -65,6 +75,7 @@
       </div>
     </section>
 
+    <!-- Comando per riportare tutte le preferenze ai valori predefiniti. -->
     <div class="settings-footer">
       <button type="button" id="opt-reset" class="secondary-btn">Ripristina predefinite</button>
     </div>

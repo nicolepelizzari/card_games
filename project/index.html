@@ -1,12 +1,17 @@
+<!-- Dichiara HTML5 e imposta la lingua italiana per la pagina principale. -->
 <!DOCTYPE html>
 <html lang="it">
 <head>
+  <!-- Definisce la codifica dei caratteri e la visualizzazione responsive. -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Imposta il titolo mostrato nella scheda del browser. -->
   <title>Sala Carte Solitaria — Menu</title>
+  <!-- Collega il foglio di stile condiviso dall'interfaccia. -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Barra superiore che contiene il pulsante di apertura del menu laterale. -->
   <header class="top-bar">
     <button
       type="button"
@@ -19,8 +24,10 @@
     </button>
   </header>
 
+  <!-- Sfondo scuro visibile quando il menu laterale è aperto. -->
   <div id="menu-backdrop" class="menu-backdrop" hidden></div>
 
+  <!-- Menu laterale con i collegamenti alle principali sezioni dell'applicazione. -->
   <aside id="side-menu" class="side-menu" aria-label="Menu principale">
     <div class="side-menu-header">
       <h2>Menu</h2>
@@ -29,6 +36,7 @@
       </button>
     </div>
 
+    <!-- Navigazione principale tra giochi, statistiche, impostazioni e video. -->
     <nav class="side-nav">
       <a href="index.html">Giochi</a>
       <a href="./statistics/statistics.html">Statistiche</a>
@@ -37,12 +45,14 @@
     </nav>
   </aside>
 
+  <!-- Contenuto principale della pagina, composto dall'intestazione e dalle card dei giochi. -->
   <main class="menu-container">
     <header class="menu-header">
       <h1>DeckOfSolitaire</h1>
       <p>Accetta la sfida e scegli da dove partire</p>
     </header>
 
+    <!-- Griglia dei giochi disponibili; ogni collegamento apre la relativa pagina. -->
     <section class="games-grid" aria-label="Giochi disponibili">
       <a class="game-card" href="./games/redBlack/redBlack.html">
         <div class="card-top">
@@ -97,11 +107,13 @@
       </a>
     </section>
 
+    <!-- Area finale con il comando per cancellare i record salvati localmente. -->
     <div class="menu-footer">
       <button type="button" id="reset-records" class="secondary-btn">Azzera record locali</button>
     </div>
   </main>
 
+  <!-- Gestisce il menu laterale e inizializza i dati visualizzati nella home. -->
   <script src="menu.js"></script>
   <script src="home_page.js"></script>
 </body>

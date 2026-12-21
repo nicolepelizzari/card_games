@@ -1,22 +1,29 @@
+<!-- Dichiara HTML5 e imposta l'italiano per la pagina dei video. -->
 <!DOCTYPE html>
 <html lang="it">
 <head>
+  <!-- Impostazioni base della pagina e metadati della scheda browser. -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Video spiegazioni — DeckOfSolitaire</title>
+  <!-- Carica gli stili comuni e quelli della pagina video. -->
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="video.css" />
+  <!-- Inizializza il menu e genera dinamicamente i contenuti video dopo il caricamento. -->
   <script src="video.js" defer></script>
   <script src="../menu.js" defer></script>
 </head>
 <body>
+  <!-- Barra superiore con il pulsante di controllo del menu laterale. -->
   <header class="top-bar">
     <button type="button" id="menu-toggle" class="menu-btn" aria-controls="side-menu" aria-expanded="false">
       ☰ Menu
     </button>
   </header>
 
+  <!-- Sfondo scuro del menu laterale, nascosto finché non viene aperto. -->
   <div id="menu-backdrop" class="menu-backdrop" hidden></div>
+  <!-- Pannello di navigazione comune alle pagine secondarie. -->
   <aside id="side-menu" class="side-menu" aria-label="Menu principale">
     <div class="side-menu-header">
       <h2>Menu</h2>
@@ -30,12 +37,14 @@
     </nav>
   </aside>
 
+  <!-- Pagina principale dei video e delle relative anteprime YouTube. -->
   <main class="videos-page">
     <header class="videos-header">
       <h1>Video spiegazioni</h1>
       <p>Link e anteprime YouTube per conoscere le regole</p>
     </header>
 
+    <!-- Contenitore vuoto popolato da video.js con i video di ciascun gioco. -->
     <section id="videos-list" class="videos-two-col" aria-label="Video per gioco"></section>
   </main>
 </body>
