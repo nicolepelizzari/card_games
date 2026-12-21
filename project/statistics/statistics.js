@@ -1,11 +1,11 @@
 const STAT_FIELDS = [
   // Red or Black
-  { elId: "rb-best", keys: ["red_or_black_best"] },
-  { elId: "rb-wins", keys: ["red_or_black_best_multiplier", "red_or_black_wins"] },
+  { elId: "rb-best", keys: ["red_black_best_credits"] },
+  { elId: "rb-wins", keys: ["red_black_best_multiplier"] },
   { elId: "rb-played", keys: ["red_or_black_played"] },
 
   // High-Low
-  { elId: "high_low_best_score", keys: ["high_low_best_score", "high_low_best"] },
+  { elId: "high_low_best_score", keys: ["high_low_best_score"] },
   { elId: "high_low_best_streak", keys: ["high_low_best_streak"] },
   { elId: "hl-played", keys: ["high_low_played"] },
 

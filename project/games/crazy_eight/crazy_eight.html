@@ -6,12 +6,16 @@
   <title>Crazy Eights (Otto Matto) — Sala Carte Solitaria</title>
   <link rel="stylesheet" href="../../style.css" />
   <link rel="stylesheet" href="crazy_eight.css" />
+  <link rel="stylesheet" href="../tutorial.css" />
 </head>
 <body>
   <main class="game-container">
     <header class="top-bar">
       <a href="../../index.html" class="back-link">← Torna al Menu</a>
-      <span id="deck-remaining" class="difficulty">Mazzo: --</span>
+      <div class="top-right">
+        <button type="button" id="btn-info" class="info-btn" aria-label="Come si gioca" title="Come si gioca">i</button>
+        <span id="deck-remaining" class="difficulty">Mazzo: --</span>
+      </div>
     </header>
 
     <section class="board">
@@ -73,6 +77,145 @@
     </section>
   </main>
 
+  <dialog id="tutorial" class="tutorial" aria-label="Come si gioca" data-seen-key="crazy_eight_tutorial_seen">
+    <div class="tut-head">
+      <span id="tut-progress">Passo 1 di 6</span>
+      <button type="button" id="tut-close" class="tut-close" aria-label="Chiudi">✕</button>
+    </div>
+
+    <div class="tut-body">
+
+      <section class="tut-step">
+        <div class="tut-visual">
+          <div class="demo-col">
+            <span class="demo-tag">Bot · 7 carte</span>
+            <div class="demo-hand">
+              <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/back.png" alt="Carta coperta" /></div>
+              <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/back.png" alt="Carta coperta" /></div>
+              <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/back.png" alt="Carta coperta" /></div>
+            </div>
+          </div>
+          <div class="demo-col">
+            <span class="demo-tag">Scarti</span>
+            <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/9H.png" alt="9 di cuori" /></div>
+          </div>
+          <div class="demo-col">
+            <span class="demo-tag">Tu · 7 carte</span>
+            <div class="demo-hand">
+              <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/4H.png" alt="4 di cuori" /></div>
+              <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/KC.png" alt="Re di fiori" /></div>
+              <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/8D.png" alt="8 di quadri" /></div>
+            </div>
+          </div>
+        </div>
+        <h3>Resta senza carte</h3>
+        <p>Tu e il Bot partite con <mark class="hl">7 carte</mark> a testa. Vince chi resta <mark class="hl hl-green">senza carte</mark> per primo.</p>
+        <p>A turno si cala una carta sulla pila degli scarti. Inizi sempre tu.</p>
+      </section>
+
+      <section class="tut-step" hidden>
+        <div class="tut-visual">
+          <div class="demo-option">
+            <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/9H.png" alt="9 di cuori" /></div>
+            <span class="demo-tag">in cima agli scarti</span>
+          </div>
+          <div class="demo-row">
+            <div class="demo-option">
+              <div class="demo-card small ok"><img src="https://deckofcardsapi.com/static/img/4H.png" alt="4 di cuori" /></div>
+              <span class="demo-tag ok">stesso seme ✓</span>
+            </div>
+            <div class="demo-option">
+              <div class="demo-card small ok"><img src="https://deckofcardsapi.com/static/img/9S.png" alt="9 di picche" /></div>
+              <span class="demo-tag ok">stesso valore ✓</span>
+            </div>
+            <div class="demo-option">
+              <div class="demo-card small no"><img src="https://deckofcardsapi.com/static/img/KC.png" alt="Re di fiori" /></div>
+              <span class="demo-tag no">non va ✗</span>
+            </div>
+          </div>
+        </div>
+        <h3>Gioca una carta compatibile</h3>
+        <p>Puoi calare una carta con lo <mark class="hl">stesso seme</mark> o lo <mark class="hl">stesso valore</mark> di quella in cima agli scarti.</p>
+        <p>Nella tua mano le carte giocabili hanno il <mark class="hl">bordo azzurro</mark>: clicca su una per giocarla.</p>
+      </section>
+
+      <section class="tut-step" hidden>
+        <div class="tut-visual">
+          <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/8D.png" alt="8 di quadri" /></div>
+          <div class="demo-suits">
+            <span class="demo-suit suit-red" style="animation-delay:0s">♥</span>
+            <span class="demo-suit suit-red" style="animation-delay:1s">♦</span>
+            <span class="demo-suit" style="animation-delay:2s">♣</span>
+            <span class="demo-suit" style="animation-delay:3s">♠</span>
+          </div>
+        </div>
+        <h3>L'8 è matto</h3>
+        <p>L'<mark class="hl">8</mark> si può giocare su qualsiasi carta. Dopo averlo calato scegli tu il <mark class="hl">seme attivo</mark>.</p>
+        <p>La carta successiva dovrà essere di quel seme, oppure un altro 8. Il riquadro «Seme attivo» ti ricorda quale seme vale in quel momento.</p>
+      </section>
+
+      <section class="tut-step" hidden>
+        <div class="tut-visual">
+          <div class="demo-option">
+            <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/2S.png" alt="2 di picche" /></div>
+            <span class="demo-tag">l'avversario pesca 2 carte</span>
+          </div>
+          <div class="demo-option">
+            <div class="demo-card"><img src="https://deckofcardsapi.com/static/img/JH.png" alt="Fante di cuori" /></div>
+            <span class="demo-tag">l'avversario salta il turno</span>
+          </div>
+        </div>
+        <h3>Le carte speciali</h3>
+        <p>Con un <mark class="hl">2</mark> l'avversario pesca due carte. Con un <mark class="hl">Fante</mark> salta il turno, quindi giochi di nuovo tu.</p>
+        <p>Attenzione: valgono <mark class="hl hl-red">anche contro di te</mark> quando le gioca il Bot.</p>
+      </section>
+
+      <section class="tut-step" hidden>
+        <div class="tut-visual">
+          <div class="demo-option">
+            <span class="demo-btn blue">Pesca</span>
+            <span class="demo-tag">una carta dal mazzo, una sola volta per turno</span>
+          </div>
+          <span class="demo-sign">→</span>
+          <div class="demo-option">
+            <span class="demo-btn ghost delay-1">Passa turno</span>
+            <span class="demo-tag">se nemmeno la carta pescata si può giocare</span>
+          </div>
+        </div>
+        <h3>Se non puoi giocare</h3>
+        <p>Clicca sul mazzo <mark class="hl">Pesca</mark> per prendere una carta. Se è giocabile puoi calarla subito.</p>
+        <p>Altrimenti premi <mark class="hl">Passa turno</mark>: si attiva solo dopo aver pescato.</p>
+      </section>
+
+      <section class="tut-step" hidden>
+        <div class="tut-visual">
+          <div class="demo-col">
+            <span class="demo-tag">La tua mano</span>
+            <div class="demo-card ok"><img src="https://deckofcardsapi.com/static/img/5C.png" alt="5 di fiori" /></div>
+          </div>
+          <span class="demo-sign">→</span>
+          <div class="demo-option">
+            <span class="demo-total good">0 carte</span>
+            <span class="demo-tag">hai vinto!</span>
+          </div>
+        </div>
+        <h3>Come finisce</h3>
+        <p>La partita termina appena tu o il Bot calate l'<mark class="hl">ultima carta</mark>.</p>
+        <p>Se il mazzo finisce, gli scarti vengono rimescolati e si continua. Con <mark class="hl">Nuova partita</mark> ne inizi un'altra.</p>
+      </section>
+
+    </div>
+
+    <div id="tut-dots" class="tut-dots"></div>
+
+    <div class="tut-nav">
+      <button type="button" id="tut-prev" class="secondary-btn">Indietro</button>
+      <button type="button" id="tut-next" class="tut-btn">Avanti</button>
+      <button type="button" id="tut-play" class="tut-btn tut-play" hidden>Inizia a giocare</button>
+    </div>
+  </dialog>
+
   <script src="crazy_eight.js"></script>
+  <script src="../tutorial.js"></script>
 </body>
 </html>

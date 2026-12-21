@@ -25,23 +25,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Se la pagina è dentro una sottocartella (es. /statistiche/statistiche.html),
-  // adatta i link relativi con "../" se non iniziano già con "../" o "/" o "http".
-  const parts = window.location.pathname.split("/").filter(Boolean);
-  const isInSubfolder = parts.length > 1;
-  const currentFile = parts[parts.length - 1] || "index.html";
+  const currentFile = window.location.pathname.split("/").pop() || "index.html";
 
   drawer.querySelectorAll("a[href]").forEach((link) => {
-    const rawHref = link.getAttribute("href");
-    if (
-      isInSubfolder &&
-      !rawHref.startsWith("../") &&
-      !rawHref.startsWith("/") &&
-      !rawHref.startsWith("http")
-    ) {
-      link.setAttribute("href", `../${rawHref}`);
-    }
-
     const targetFile = link.getAttribute("href").split("/").pop();
     if (targetFile === currentFile) {
       link.classList.add("is-current");
